@@ -1,0 +1,35 @@
+# Proof outline
+
+[Read the manuscript](../output/pdf/TraceTilting.pdf) · [Original question](https://mathoverflow.net/questions/431996/a-matrix-inequality) · [Declaration index](theorem-map.md)
+
+Let $A,B,C$ be positive semidefinite complex matrices with $A+B=I$. Put $X=CAC$ and $Y=CBC$. For $0<s<1$,
+
+$$
+\operatorname{tr}(X^{1+s} B)\le \operatorname{tr}(X Y^s).
+$$
+
+Equality holds exactly when $XY=0$. The paper also gives an explicit commutator remainder with the sharp factor $s^s(1-s)^{1-s}$.
+
+## Argument
+
+1. Section 2 applies Cauchy–Schwarz to positive quadratic forms and their inverses. The scalar comparison on eigenvectors yields a trace inequality for each positive resolvent parameter.
+
+2. Integrating the resolvent inequalities gives the spectral power inequality. The equality case forces the product of the two positive compressions to vanish.
+
+3. Sections 3 and 4 use spectral cutoffs and a positive mixture of scalar resolvents. A strict gap for the logarithmic mean measures the off-diagonal contribution. The matrix steps of this second argument are on paper.
+
+## Source sections
+
+- [1. Two trace comparisons](../paper/sections/01-statements.tex)
+- [2. The coefficient-one inequality](../paper/sections/02-resolvents.tex)
+- [3. An estimate by spectral cutoffs](../paper/sections/03-spectral-cutoff.tex)
+- [4. The logarithmic mean and the remainder](../paper/sections/04-commutator.tex)
+- [5. A rank-one example and formal verification](../paper/sections/05-verification.tex)
+
+## Checking the result
+
+Exact arithmetic verifies 5,940 resolvent comparisons and 3,320 tests of the half-power rank-one formula. The scalar gap is proved independently in Lean.
+
+The formal development uses the finite complex matrix order and real spectral powers. The trace on the right is written in cyclic order. The spectral cutoff proof, matrix remainder, sharp coefficient and its equality criterion in Theorem 1.2 are paper results. The scalar gap alone does not entail the matrix theorem.
+
+The [replication programs](../computations/README.md) document their inputs and methods. See [reproduction](reproducibility.md) for the checks on the Lean development and manuscript.
