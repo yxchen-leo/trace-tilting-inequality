@@ -2,9 +2,9 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "TraceTiltingClaim.log_gap",
-    "TraceTiltingClaim.inequality",
-    "TraceTiltingClaim.equality"
+    "TraceTiltingClaim.commutator_bound",
+    "TraceTiltingClaim.stability",
+    "TraceTiltingClaim.optimal_coefficient"
   ],
   "definition_names": [],
   "permitted_axioms": [

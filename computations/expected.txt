@@ -1,2 +1,0 @@
-Resolvent: 5940 tests, 717 equalities, 2736 noncommuting
-Rank-one remainder: 3320 tests, 160 equalities

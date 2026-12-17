@@ -1,9 +1,14 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: v0.4
 project:
-  name: A trace inequality for positive matrices and a commutator remainder
-  description: A trace inequality and its equality criterion for complex positive semidefinite matrices,
-    including singular matrices. A separate matrix estimate quantifies a commutator remainder.
+  name: Commutator remainders for the sharp trace tilting inequality
+  description: >-
+    We quantify the deficit in the sharp trace tilting inequality for finite
+    complex positive semidefinite matrices. For A + B = I, write X = CAC and
+    Y = CBC. The sharp comparison of Tr(X^(1+s) B) with Tr(X Y^s), for 0 < s < 1,
+    admits a sum of squared iterated commutators and a nonnegative integral of
+    sandwiched resolvent commutators. We prove finiteness, characterize equality
+    including common kernels and show that the leading coefficient is optimal at
+    every positive spectral cap in every nonzero dimension.
   authors:
     - Chen Yanxi
   license: Apache-2.0
@@ -13,37 +18,66 @@ sources:
   - title: A trace inequality for positive matrices and a commutator remainder
     authors:
       - Chen Yanxi
-    id: output/pdf/TraceTilting.pdf
     type: paper
+    id: https://github.com/yxchen-leo/trace-tilting-inequality/blob/144d4a2b5ea07e8e7f1a936dc87bca7c936ffb88/output/pdf/TraceTilting.pdf
+    location: Theorem 1.2 and Sections 3 and 4, version 1.0.0
     relationship: formalizes
-    location: Theorem 1.1 and Lemma 4.1
-    note: Companion manuscript, version 1.0.0, outside the software license. The alignment records
-      the limits of the formalization.
-  - title: A matrix inequality
-    authors:
-      - gondolf
-    id: https://mathoverflow.net/questions/431996/a-matrix-inequality
-    type: web discussion
-    relationship: adapts
-    note: The original coefficient-one inequality follows from the sharper bound of Cheng and Liu.
-      The present work supplies a direct resolvent proof, a formalization and a quantitative remainder.
-      No priority claim is made for either coefficient.
+    note: >-
+      The first and third selected theorems cover Theorem 1.2. The second
+      strengthens it beyond the manuscript. The proof uses a finite increment
+      argument, a quadratic improvement in the cutoff and a Fatou limit.
   - title: Sharp Tilting Inequalities
-    id: https://arxiv.org/abs/2610.39598
-    type: paper
-    location: Proposition 5, equation (13)
     authors:
       - Hao-Chung Cheng
       - Po-Chieh Liu
+    type: paper
+    id: https://arxiv.org/abs/2610.39598v1
+    location: Lemmas 2 and 3, Theorem 4, Proposition 5 (13) to (15), Appendix B
+    relationship: adapts
+    note: >-
+      Establishes the leading coefficient, the uncorrected inequality for
+      semidefinite inputs, optimality and equality for definite inputs.
+      We quantify the mean comparison and obtain a further term by a different
+      proof of the weighted power estimate. See lean/README.md for substitutions.
+  - title: Error Exponents for Quantum Packing Problems via An Operator Layer Cake Theorem
+    authors:
+      - Hao-Chung Cheng
+      - Po-Chieh Liu
+    type: paper
+    id: https://arxiv.org/abs/2507.06232
+    location: Propositions 2.1 and 2.3
     relationship: background
+    note: Earlier logarithmic comparison and tilting estimate.
+  - title: A matrix inequality
+    authors:
+      - gondolf
+    contributors:
+      - name: Joseph Van Name
+        role: Proposed the sharper factor in a comment on 8 October 2022
+    type: web discussion
+    id: https://mathoverflow.net/questions/431996/a-matrix-inequality
+    relationship: background
+    note: The question asks for the comparison with coefficient one.
+  - title: Integrated stability and higher commutator terms
+    type: other
+    relationship: other
+    location: Section on the second claim and the proof guide in lean/README.md
+    note: >-
+      Further consequences derived in this development of Theorem 1.2.
+      The double integral and the finite family are not attributed to the
+      version 1.0.0 paper. No independent priority claim is made.
 related_formalizations:
-  - id: https://github.com/lefttosolve2/open-math-agents/issues/292241
+  - id: https://github.com/yxchen-leo/trace-tilting-inequality/blob/144d4a2b5ea07e8e7f1a936dc87bca7c936ffb88/lean/README.md
     relationship: builds-on
-    note: Problem statement correction and earlier formal proof.
+    note: >-
+      The precursor treated the coefficient-one comparison, its equality case
+      and a scalar gap. New modules give the strengthened result from Mathlib.
+  - id: https://github.com/lefttosolve2/open-math-agents/issues/292241
+    relationship: other
+    note: Problem statement discussion and context of the earlier work.
   - id: https://github.com/yxchen-leo/open-math-agents/tree/2d587124cbbe45ac7a3f588fcdef7306888d702f/research/mo-431996
     relationship: builds-on
-    note: Earlier independent Lean sources for the same problem. This edition reorganizes the proof,
-      updates the toolchain and adds comparisons with the paper. See docs/contributions.md.
+    note: Earlier standalone work on MO431996. Its code is not a dependency.
 classification:
   arxiv:
     - math.FA
@@ -58,14 +92,16 @@ automation:
       framework: OpenAI Codex
       models:
         - GPT-6
-      tool_setup: Lean 4.35.0, Mathlib, Lake.Check, leanchecker, Python and TeX. Earlier work retains
-        separate credit.
-  notes: OpenAI Codex (GPT-6) was used extensively in the research, proof development, formalization,
-    computation, verification and writing. See docs/contributions.md for attribution.
+      tool_setup: Lean 4.35.0, Mathlib, Lake.Check, kernel replay, NanoDa and Python
+  notes: >-
+    OpenAI Codex (GPT-6) was used extensively for literature searches, proof
+    analysis, the derivation of the further refinements, formalization,
+    verification, numerical checks and exposition.
 status:
-  scope: Theorem 1.1 in full, including singular inputs and both directions of the equality criterion.
-    Lemma 4.1 gives the strict scalar logarithmic gap with denominator 24 M³. The 3 placeholders
-    in the independent challenge are outside the solution import graph.
+  scope: >-
+    All three selected statements are proved for finite complex matrices, with
+    singular cases included. The optimality assertion requires nonzero dimension.
+    The independent Challenge contains only the three intentional proof obligations.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -73,21 +109,21 @@ status:
     - Classical.choice
     - Quot.sound
   main_results:
-    - declaration: TraceTiltingClaim.log_gap
+    - declaration: TraceTiltingClaim.commutator_bound
       file: lean/Solution.lean
       sorry_count: 0
       axioms:
         - propext
         - Classical.choice
         - Quot.sound
-    - declaration: TraceTiltingClaim.inequality
+    - declaration: TraceTiltingClaim.stability
       file: lean/Solution.lean
       sorry_count: 0
       axioms:
         - propext
         - Classical.choice
         - Quot.sound
-    - declaration: TraceTiltingClaim.equality
+    - declaration: TraceTiltingClaim.optimal_coefficient
       file: lean/Solution.lean
       sorry_count: 0
       axioms:
@@ -95,108 +131,34 @@ status:
         - Classical.choice
         - Quot.sound
 fidelity:
-  divergences: The formal development uses the finite complex matrix order and real spectral powers.
-    The trace on the right is written in cyclic order. The spectral cutoff proof, matrix remainder,
-    sharp coefficient and its equality criterion in Theorem 1.2 are paper results. The scalar gap
-    alone does not entail the matrix theorem.
+  divergences: >-
+    The real parts of the two traces are compared and their reality is proved.
+    The spectral cap is expressed using C times C, equal to X + Y. The joint
+    condition quantifies over all nonzero common eigenvectors. The finite hierarchy
+    and integrated term are extensions. No infinite-dimensional claim, endpoint
+    in s, eigenvalue-wise inequality or optimality of correction constants is made.
 review:
   status: agent-reviewed
-  notes: Codex checked the formal declarations and correspondence to the manuscript. No independent
-    peer review or priority determination is asserted.
+  notes: >-
+    Codex checked the statement correspondence and the algebra, using Lean and
+    export-based comparison and replay. No independent human peer review is claimed.
 alignment:
   challenge: lean/Challenge.lean
   solution: lean/Solution.lean
   comparator: lean/comparator.json
   statements:
-    - source: Lemma 4.1, strict logarithmic gap
-      lean: TraceTiltingClaim.log_gap
+    - source: Theorem 1.2, single correction and both equality criteria
+      lean: TraceTiltingClaim.commutator_bound
       module: lean/Solution.lean
       status: proved
-    - source: Theorem 1.1, comparison with coefficient one
-      lean: TraceTiltingClaim.inequality
+    - source: Extension in the project README, finite hierarchy with the integral correction and equality
+      lean: TraceTiltingClaim.stability
       module: lean/Solution.lean
       status: proved
-    - source: Theorem 1.1, equality exactly for a zero product
-      lean: TraceTiltingClaim.equality
+    - source: Theorem 1.2, optimal leading coefficient for every positive cap and nonzero dimension
+      lean: TraceTiltingClaim.optimal_coefficient
       module: lean/Solution.lean
       status: proved
-    - source: Lemma 4.1, cubic lower bound for the hyperbolic sine
-      lean: TraceGap.lower_sinh
-      module: lean/TraceTilting/LogGap.lean
-      status: proved
-    - source: Lemma 4.1, hyperbolic sine of the half log ratio
-      lean: TraceGap.sinh_half_log
-      module: lean/TraceTilting/LogGap.lean
-      status: proved
-    - source: Lemma 4.1, scalar gap
-      lean: TraceGap.log_gap
-      module: lean/TraceTilting/LogGap.lean
-      status: proved
-    - source: Section 2, quadratic form Cauchy–Schwarz
-      lean: MO431996.q_cs
-      module: lean/TraceTilting/QuadraticForms.lean
-      status: proved
-    - source: Section 2, inverse form comparison
-      lean: MO431996.q_inverse_cs
-      module: lean/TraceTilting/QuadraticForms.lean
-      status: proved
-    - source: Section 2, scalar comparison including its rigidity
-      lean: MO431996.scalar_bound
-      module: lean/TraceTilting/QuadraticForms.lean
-      status: proved
-    - source: Section 2, a null quadratic form gives a null vector
-      lean: MO431996.q_zero_vec
-      module: lean/TraceTilting/QuadraticForms.lean
-      status: proved
-    - source: Proposition 2.1, diagonal comparison
-      lean: MO431996.diag_comparison
-      module: lean/TraceTilting/Resolvent.lean
-      status: proved
-    - source: Proposition 2.1, summation over an orthonormal basis
-      lean: MO431996.sum_trace
-      module: lean/TraceTilting/Resolvent.lean
-      status: proved
-    - source: Proposition 2.1, trace comparison for resolvents
-      lean: MO431996.resolvent_trace
-      module: lean/TraceTilting/Resolvent.lean
-      status: proved
-    - source: Section 2, fractional power representation
-      lean: MO431996.kernel_repr
-      module: lean/TraceTilting/FractionalPowers.lean
-      status: proved
-    - source: Section 2, integration of the trace
-      lean: MO431996.integrate_eq
-      module: lean/TraceTilting/FractionalPowers.lean
-      status: proved
-    - source: Section 2, comparison of the integral kernels
-      lean: MO431996.kernel_le
-      module: lean/TraceTilting/FractionalPowers.lean
-      status: proved
-    - source: Section 2, vanishing contribution for a zero product
-      lean: MO431996.right_zero
-      module: lean/TraceTilting/FractionalPowers.lean
-      status: proved
-    - source: Theorem 1.1, combined comparison and equality test
-      lean: MO431996.comparison_iff
-      module: lean/TraceTilting/Equality.lean
-      status: proved
-    - source: Theorem 1.1, trace inequality
-      lean: MO431996.mo431996
-      module: lean/TraceTilting/Equality.lean
-      status: proved
-    - source: Theorem 1.1, characterization of equality
-      lean: MO431996.mo431996_equality
-      module: lean/TraceTilting/Equality.lean
-      status: proved
-    - source: Lemma 3.1 and Theorem 1.2
-      status: not-formalized
-      note: Spectral cutoffs, the optimal factor, the matrix remainder and its equality cases are
-        proved in the paper. Only the scalar Lemma 4.1 is formalized from this argument.
-    - source: Section 5, examples
-      status: not-formalized
-      note: The rank-one identity and the independent finite calculations are outside the proof
-        graph.
-acknowledgements: gondolf posed the question. Joseph Van Name proposed the sharper factor. Hao-Chung
-  Cheng and Po-Chieh Liu proved that factor in Proposition 5 of Sharp Tilting Inequalities.
-repository:
-  role: substantive-development
+acknowledgements: >-
+  See lean/README.md and NOTICE for the origin of the problem, earlier proofs,
+  the contribution of Cheng and Liu and the role of AI assistance.
