@@ -1,5 +1,12 @@
 # Version history
 
+## Typesetting update · 18 December 2026
+
+- The 8-page PDF leaves at least one inch of clear space on each side, including above the running title and below the page number. The abstract, notes, running heads and references use 10-point type.
+- Balanced the title and kept the statement of Theorem 1.2 together.
+- Added a [page margin check](scripts/check_pdf.py) and refreshed the [verification record](verification/README.md) and source archive digest.
+- The manuscript date, mathematical text, numbering, Lean sources and licenses are unchanged.
+
 ## 1.0.0 · 16 December 2026
 
 First repository edition of *A trace inequality for positive matrices and a commutator remainder*.

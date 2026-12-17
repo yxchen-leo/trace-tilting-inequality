@@ -1,6 +1,39 @@
-PASS tectonic TraceTilting.pdf (116592 bytes)
+PASS tectonic TraceTilting.pdf (97281 bytes)
 No missing characters, overfull boxes or unresolved references in final log.
-PASS tectonic TraceTilting.pdf (116592 bytes)
+PASS tectonic TraceTilting.pdf (97281 bytes)
 No missing characters, overfull boxes or unresolved references in final log.
 PASS rebuilt the manuscript from a fresh ZIP extraction
-ZIP TraceTilting-arXiv.zip 33 files SHA256 dcb6f6a06cd64a5c6c4fd618ae4a644f35749e6076e58e9e32bd5cee21508712
+ZIP TraceTilting-arXiv.zip 33 files SHA256 fece58b243f5446be65b3c770a707ce96b2880d5c784b04ad9e179137a903183
+
+Layout check on 18 December 2026
+PASS pdfLaTeX (TeX Live 2025) compiled the extracted ZIP in three passes.
+PASS Local arXiv TeX preflight identified a single main.tex and all 25 ancillary files.
+The local parser used Windows path normalization and two TeX Live search trees.
+PASS All 24 numbered labels and 3 bibliography keys match the previous edition.
+PASS Both PDF builds have embedded fonts, extractable text and the same 5 distinct external links.
+PASS The margin check rejected the earlier PDF on page 2.
+Published PDF SHA-256 e40ab621be20fc91d340700aadb76940bd01458c09748d2aa4b3df50b9571e45
+
+Published PDF
+US Letter, 8 pages, 144 dpi. Ink margins in mm (left, right, top, bottom).
+01  31.22  30.87  49.57  26.46
+02  31.22  30.69  28.58  41.45
+03  31.22  30.69  28.58  42.69
+04  31.04  30.69  28.58  53.80
+05  31.04  30.69  28.58  44.80
+06  31.04  31.04  28.58  36.51
+07  31.04  30.69  28.58  53.80
+08  31.04  30.87  28.58  187.68
+All page margins passed, including the running heads and page numbers.
+
+Fresh pdfLaTeX build from the archive
+US Letter, 8 pages, 144 dpi. Ink margins in mm (left, right, top, bottom).
+01  31.04  31.04  49.57  26.46
+02  31.22  30.87  28.58  41.45
+03  31.22  30.69  28.58  43.04
+04  31.04  30.87  28.58  45.33
+05  31.04  30.87  28.58  35.81
+06  31.04  31.04  28.58  36.34
+07  31.04  30.69  28.58  47.10
+08  33.34  31.40  28.58  218.19
+All page margins passed, including the running heads and page numbers.
