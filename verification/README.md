@@ -2,6 +2,8 @@
 
 Version 1.0.0 · [Manifest and environment](manifest.json) · [SHA-256 inventory](SHA256SUMS)
 
+The 18 December 2026 layout update preserves the manuscript version. The [paper log](paper.log) covers the new PDF and source archive. The Lean log covers the unchanged proof sources.
+
 | Check | Recorded result |
 | --- | --- |
 | [Lean reconstruction](lean.log) | 8 project modules built from source with the pinned dependencies |
@@ -9,7 +11,8 @@ Version 1.0.0 · [Manifest and environment](manifest.json) · [SHA-256 inventory
 | Independent interface | 3 statements and their referenced definitions matched in `Lake.Check` |
 | Kernel | `leanchecker --from-export` accepted the solution with all audited declarations and their dependencies |
 | [Exact examples](computations.log) | All recorded values reproduced |
-| [Manuscript](paper.log) | Tectonic built the paper directly and again after ZIP extraction |
+| [Manuscript](paper.log) | Tectonic built the paper and its extracted archive. pdfLaTeX also compiled the archive. |
+| [Margins](../scripts/check_pdf.py) | All 8 pages passed the one-inch check, including running heads and page numbers. |
 
 The 3 `sorry` placeholders belong exclusively to the deliberately separate challenge module. The proof modules contain none. The recorded comparison used the public Lake libraries on Windows. The optional Linux command has its own CI output.
 
@@ -20,5 +23,5 @@ Run `python scripts/verify_release.py` to verify the checkout. The manifest cove
 The deterministic source bundle `TraceTilting-arXiv.zip` has 33 entries. Recreate it with `python scripts/package_arxiv.py --test`. Its SHA-256 digest is
 
 ```text
-dcb6f6a06cd64a5c6c4fd618ae4a644f35749e6076e58e9e32bd5cee21508712
+fece58b243f5446be65b3c770a707ce96b2880d5c784b04ad9e179137a903183
 ```
