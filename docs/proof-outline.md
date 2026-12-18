@@ -5,10 +5,17 @@
 Let $A,B,C$ be positive semidefinite complex matrices with $A+B=I$. Put $X=CAC$ and $Y=CBC$. For $0<s<1$,
 
 $$
-\operatorname{tr}(X^{1+s} B)\le \operatorname{tr}(X Y^s).
+\mathrm{tr}(X^{1+s}B)\le \mathrm{tr}(XY^s).
 $$
 
-Equality holds exactly when $XY=0$. The paper also gives an explicit commutator remainder with the sharp factor $s^s(1-s)^{1-s}$.
+Equality holds exactly when $XY=0$. Theorem 1.2 gives the stronger estimate
+
+$$
+\mathrm{tr}(X^{1+s}B)+\frac{\lVert[X^{1+s/2},Y]\rVert_{\mathrm{HS}}^2}{24M^3}
+\le s^s(1-s)^{1-s}\mathrm{tr}(XY^s).
+$$
+
+Here $M\gt0$ bounds the operator norm of $X+Y$, the brackets denote a commutator and the subscript HS denotes the Hilbert–Schmidt norm. The factor $s^s(1-s)^{1-s}$ is sharp. The stronger estimate has a different equality criterion, given in [Theorem 1.2](../paper/sections/01-statements.tex).
 
 ## Argument
 

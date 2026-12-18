@@ -2,21 +2,28 @@
 
 **Chen Yanxi** · Manuscript dated 16 December 2026 · Typeset 18 December 2026 · 8 pages
 
-[Read the paper](output/pdf/TraceTilting.pdf) · [TeX](paper/main.tex) · [Theorem map](docs/theorem-map.md) · [Lean proofs](lean/Solution.lean) · [Verification record](verification/README.md)
+[Read the paper](output/pdf/TraceTilting.pdf) · [TeX](paper/main.tex) · [Theorem map](docs/theorem-map.md) · [Lean proofs](lean/Solution.lean) · [Verification record](verification/README.md) · [Releases](https://github.com/yxchen-leo/trace-tilting-inequality/releases)
 
 Let $A,B,C$ be positive semidefinite complex matrices with $A+B=I$. Put $X=CAC$ and $Y=CBC$. For $0<s<1$,
 
 $$
-\operatorname{tr}(X^{1+s} B)\le \operatorname{tr}(X Y^s).
+\mathrm{tr}(X^{1+s}B)\le \mathrm{tr}(XY^s).
 $$
 
-Equality holds exactly when $XY=0$. The paper also gives an explicit commutator remainder with the sharp factor $s^s(1-s)^{1-s}$.
+Equality holds exactly when $XY=0$. Theorem 1.2 gives the stronger estimate
+
+$$
+\mathrm{tr}(X^{1+s}B)+\frac{\lVert[X^{1+s/2},Y]\rVert_{\mathrm{HS}}^2}{24M^3}
+\le s^s(1-s)^{1-s}\mathrm{tr}(XY^s).
+$$
+
+Here $M\gt0$ bounds the operator norm of $X+Y$, the brackets denote a commutator and the subscript HS denotes the Hilbert–Schmidt norm. The factor $s^s(1-s)^{1-s}$ is sharp. The stronger estimate has a different equality criterion, given in [Theorem 1.2](paper/sections/01-statements.tex).
 
 [Original question, MO431996](https://mathoverflow.net/questions/431996/a-matrix-inequality) · [Proof outline](docs/proof-outline.md) · [History](HISTORY.md)
 
 ## Formal proof and scope
 
-Theorem 1.1 in full, including singular inputs and both directions of the equality criterion. Lemma 4.1 gives the strict scalar logarithmic gap with denominator 24 M³.
+Lean proves Theorem 1.1 in full, including singular inputs and both directions of the equality criterion. It also proves the strict scalar logarithmic gap in Lemma 4.1 with denominator $24M^3$.
 
 The formal development uses the finite complex matrix order and real spectral powers. The trace on the right is written in cyclic order. The spectral cutoff proof, matrix remainder, sharp coefficient and its equality criterion in Theorem 1.2 are paper results. The scalar gap alone does not entail the matrix theorem.
 
