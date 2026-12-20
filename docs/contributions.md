@@ -12,7 +12,7 @@ The original coefficient-one inequality follows from the sharper bound of Cheng 
 
 ## Development history
 
-The earlier proof and subsequent work published under [yxchen-leo](https://github.com/yxchen-leo) provide the basis for this edition. The earlier Left to Solve record dates to  UTC. An issue, discussion or proof submission is a record of what was communicated. It does not by itself establish priority, acceptance or an assessment of novelty.
+The earlier proof and subsequent work published under [yxchen-leo](https://github.com/yxchen-leo) provide the basis for this edition. The [request to correct the statement](https://github.com/lefttosolve2/open-math-agents/issues/292241) was opened on 14 December 2026 at 05:51:42 UTC. An issue, discussion or proof submission is a record of what was communicated. It does not by itself establish priority, acceptance or an assessment of novelty.
 
 A separate scalar module proves the strict gap between the reciprocals of the geometric and logarithmic means. The paper combines it with a spectral cutoff argument. The exact tests cover resolvents and a noncommuting rank-one family.
 
@@ -24,8 +24,12 @@ The table identifies the earlier files used for the port. Checksums are for thos
 
 The [upstream notice](../lean/UPSTREAM-NOTICE.txt) and [project notice](../NOTICE) explain the licenses and preserve contributor credits.
 
+The diagonal target is due to [Genbox](https://github.com/lefttosolve2/open-math-agents/pull/82481). Its comparison in this edition uses the same scalar variables and hypotheses. For the distinction from the original general question see the [maintainer’s explanation](https://github.com/lefttosolve2/open-math-agents/issues/292241#issuecomment-7865665737).
+
+The five modules under [Strong](../lean/TraceTilting/Strong/) are unchanged from the [separate proof of Theorem 1.2](https://github.com/yxchen-leo/trace-tilting-inequality/tree/f612a79e59f215e295ce0cbb3816320b5097c249). Their argument establishes additional stability terms. New proofs identify the resolvent and cutoff integrals in the notation of the manuscript, derive the original comparison from the sharper one, and verify the rank-one example and diagonal formulation.
+
 ## Authorship and computational assistance
 
-The manuscript is attributed to Chen Yanxi. OpenAI Codex (GPT-6) was used extensively in the mathematical investigation, proof construction, Lean code, checking, literature searches, drafting and repository preparation. Earlier contributors have their own roles and tool histories. The [bibliography](../paper/references.tex) gives the cited sources.
+The manuscript is attributed to Chen Yanxi. OpenAI Codex (GPT-6) was used extensively in the mathematical investigation, proof construction, Lean code, checking, literature searches, drafting and repository preparation. OpenAI Codex (`gpt-6.3-astra`) assisted with the additional comparisons, Lean proofs, manuscript revision and verification. Earlier contributors have their own roles and tool histories. The [bibliography](../paper/references.tex) gives the cited sources.
 
 The [verification record](../verification/README.md) covers named formal statements and specific computations. Human assessment of the exposition and correspondence to the problem is a separate task. No external peer review or endorsement is implied.

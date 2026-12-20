@@ -1,11 +1,12 @@
 \section{Two trace comparisons}\label{s:trace}
 
-For a positive semidefinite matrix $A$ and an exponent $p>0$, we use the spectral power $A^p$, with $0^p=0$. Throughout, $A,B,C$ are complex positive semidefinite matrices of the same finite size, $A+B=I$, and
-\[
-  X=CAC,\qquad Y=CBC,\qquad S=X+Y=C^2,\qquad 0<s<1.
-\]
-The trace of a product of two positive semidefinite matrices is real and nonnegative, by cyclicity. No commutativity with $C$ is assumed. A question of gondolf~\cite{problem} asks for the following inequality.
+If two square matrices satisfy $A+B=I$, then $A$ and $B$ commute. For a positive semidefinite matrix $C$, however, the products $CAC$ and $CBC$ need not commute. In a question on MathOverflow, gondolf~\cite{problem} asked whether a trace inequality valid for commuting $A,B,C$ still holds in this setting.
 
+Let $A,B,C$ be complex positive semidefinite matrices of the same finite size with $A+B=I$. Write
+\[
+ X=CAC,\qquad Y=CBC,\qquad S=X+Y=C^2,\qquad 0<s<1.
+\]
+We use spectral powers, with $0^p=0$ for $p>0$. For $U,V\succeq0$, cyclicity gives $\tr(UV)=\tr(V^{1/2}UV^{1/2})\ge0$. We answer the question and determine when the two traces coincide.
 \begin{theorem}\label{t:unit}
 We have
 \[
@@ -14,11 +15,14 @@ We have
 Equality holds if and only if $XY=0$.
 \end{theorem}
 
-Joseph Van Name suggested a sharper coefficient in a comment on the question. Cheng and Liu~\cite[Proposition~5, (13)]{cheng} proved that estimate. To see the correspondence, take their matrices to be $X^{1+s}$ and $Y^{1+s}$ and their parameter to be $\alpha=1/(1+s)$. The inverse square root in their formula acts on $\operatorname{ran}C$. If $P$ projects onto this space, then $S^{-1/2}YS^{-1/2}=PBP$, and $PX=XP=X$. Thus the compression leaves the left trace unchanged.
+Joseph Van Name suggested in a comment on~\cite{problem} that one could improve the constant. Cheng and Liu~\cite[Proposition~5, (13)]{cheng} proved the sharp inequality
+\[
+ \tr(X^{1+s}B)\le s^s(1-s)^{1-s}\tr(XY^s).
+\]
+For $X,Y$ positive definite, they also characterized equality by $sY=(1-s)X$.
 
 \filbreak
-Here is a quantitative form. We write $[U,V]=UV-VU$, $\norm{U}_{\hs}^2=\tr(U^*U)$, and $\norm{U}_{\op}$ for the operator norm.
-
+We give a lower bound for the difference in the sharp inequality in terms of the commutator $[U,V]=UV-VU$. Write $\norm{U}_{\hs}^2=\tr(U^*U)$ and let $\norm{U}_{\op}$ denote the operator norm.
 \begin{theorem}\label{t:strong}
 Let $\kappa_s=s^s(1-s)^{1-s}$. For every $M>0$ with $\norm{S}_{\op}\le M$,
 \begin{equation}\label{eq:strong}
@@ -33,4 +37,22 @@ Equality in \eqref{eq:strong}, or in the inequality obtained by dropping the com
 The coefficient $\kappa_s$ is optimal in every positive dimension.
 \end{theorem}
 
-Since $\kappa_s<1$, the sharp bound implies Theorem~\ref{t:unit} using the equality $\tr(XY^s)=\norm{Y^{s/2}X^{1/2}}_{\hs}^2$. We present a separate proof of Theorem~\ref{t:unit} in Section~\ref{s:direct}. It uses a pointwise resolvent inequality with its own rigidity statement, and it is the argument checked in Lean. For Theorem~\ref{t:strong}, we quantify the logarithmic mean comparison used by Cheng and Liu and prove the required integral estimate by a spectral cutoff. We make no priority claim for the underlying sharp inequality or for the numerical coefficient of the remainder.
+To compare Theorem~\ref{t:strong} with~\cite[Proposition~5]{cheng}, take $X^{1+s}$ and $Y^{1+s}$ as the two matrices in (13) of that paper and $\alpha=1/(1+s)$ as their exponent. The inverse of $S^{1/2}$ acts on $\operatorname{ran}C$ and is zero on $\ker C$. If $P$ is the orthogonal projection onto $\operatorname{ran}C$, then
+\[
+ S^{-1/2}YS^{-1/2}=PBP,\qquad
+ \tr(X^{1+s}PBP)=\tr(X^{1+s}B),
+\]
+since $PX=XP=X$.
+
+As $0<\kappa_s<1$, dropping the nonnegative remainder in \eqref{eq:strong} gives Theorem~\ref{t:unit}. Indeed,
+$\tr(XY^s)=\norm{Y^{s/2}X^{1/2}}_{\hs}^2$ vanishes exactly when $XY=0$, since positive powers preserve the kernel and the range. The optimality assertion concerns $\kappa_s$. We do not assert that $1/24$ is best possible.
+
+\textbf{Organization.}
+In Section~\ref{s:direct} we prove Theorem~\ref{t:unit} independently by comparing resolvents. Equality for a single positive parameter already implies $XY=0$.
+For Theorem~\ref{t:strong} we need a weighted integral estimate. We prove it by varying a spectral cutoff in Section~\ref{s:weight}. In Section~\ref{s:strong} we quantify the scalar comparison used in~\cite[(15)]{cheng} and combine it with the integral estimate to obtain \eqref{eq:strong}. We conclude with a rank-one example and the scope of the Lean proofs.
+
+\textbf{Conventions and notation.}
+The matrices $A,B,C,X,Y,S$ and the exponent $s$ are as above. We write $U\succeq0$ and $U>0$ for positive semidefiniteness and positive definiteness, respectively. For $0<\sigma<1$ we use the normalization
+\[
+ c_\sigma=\left(\int_0^\infty \frac{u^{\sigma-1}}{1+u}\dd u\right)^{-1}.
+\]

@@ -1,12 +1,14 @@
 \section{An estimate by spectral cutoffs}\label{s:weight}
 
-For a positive definite matrix $P$, substitution and integration by parts on its eigenvalues give
+To obtain the factor $\kappa_s$ in Theorem~\ref{t:strong}, we will have to integrate a product of two resolvents with a matrix between them. For a single positive definite matrix $P$, substitution and integration by parts on its eigenvalues give
 \begin{equation}\label{eq:sc}
 \begin{aligned}
  c_s\int_0^\infty u^{s-1}(P+uI)^{-1}\dd u &= P^{s-1},\\
  c_s\int_0^\infty u^s(P+uI)^{-2}\dd u &= sP^{s-1}.
 \end{aligned}
 \end{equation}
+
+We need a lower bound when the weight and the resolvent need not commute. For commuting positive definite $X$ and $P$ the bound is an equality by \eqref{eq:sc}.
 
 \begin{lemma}\label{lem:weight}
 Let $X,P$ be positive definite and put
@@ -21,7 +23,10 @@ Then
 \end{lemma}
 
 \begin{proof}
-Work in an eigenbasis of \(X\), with eigenvalues \(x_i>0\). For a real cutoff \(t>0\), let
+We estimate the change of a trace integral as we vary a spectral cutoff. We first compute its endpoints and then differentiate and integrate between them. In dimension zero both traces vanish, so assume the dimension is positive.
+
+\textbf{Step 1. The two endpoints.}
+We work in an eigenbasis of $X$, with eigenvalues $x_i>0$. For a real cutoff \(t>0\), let
 \[
  M_t=\operatorname{diag}(\min(x_i,t)),\qquad
  E_t=X^{-1}M_t,\qquad R_t=(K+uE_t)^{-1},
@@ -30,21 +35,26 @@ and define a scalar function by
 \[
  g(t)=c_s\int_0^\infty u^{s-1}\operatorname{tr}(M_t^s R_t)\,du .
 \]
-For \(t\ge\max_i x_i\), this equals \(\operatorname{tr}X^s K^{s-1}\) by \eqref{eq:sc}. For \(t\le\min_i x_i\), we have
+For $t\ge\max_i x_i$, we have $E_t=I$ and $g(t)=\tr(X^s K^{s-1})$ by \eqref{eq:sc}. For \(t\le\min_i x_i\), we have
 \[
  R_t=X^{1/2}(P+utI)^{-1}X^{1/2},\qquad
  g(t)=\operatorname{tr}(XP^{s-1}),
 \]
-where the second identity follows by substituting \(ut\) for \(u\) in \eqref{eq:sc}. Our aim is to bound the increase of \(g\) between these endpoints from below. The bound will exactly compensate for replacing \(\operatorname{tr}(X^sR^2)\) by \(\operatorname{tr}(ZRZR)\).
+where the second identity follows by substituting \(ut\) for \(u\) in \eqref{eq:sc}. We will bound the increase in $g$ from below by an integral of $\tr(X^sR^2)-\tr(ZRZR)$.
 
-
-Take \(t\) distinct from all the eigenvalues. Put \(H_t=\{i:x_i>t\}\) and \(m_j=\min(x_j,t)\). Differentiate under the integral, using
-\(\partial_t R_t=-u R_t E_t'R_t\). Integrating the first term by parts in \(u\) uses
+\textbf{Step 2. Differentiation between consecutive eigenvalues.}
+Suppose $t$ is distinct from all $x_i$. Put $H_t=\{i:x_i>t\}$ and $m_i=\min(x_i,t)$. We have
+\[
+ (m_i^s)'=s t^{s-1}\mathbf 1_{i\in H_t},\quad
+ (E_t')_{ii}=\frac{\mathbf 1_{i\in H_t}}{x_i},\quad
+ \partial_t R_t=-uR_t E_t'R_t.
+\]
+For the terms from differentiating $m_i^s$, we integrate by parts in $u$, using $\partial_u R_t=-R_t E_t R_t$. Thus
 \[
  s\int_0^\infty u^{s-1}(R_t)_{ii}\,du
  =\int_0^\infty u^s \sum_j \frac{m_j}{x_j}|(R_t)_{ij}|^2\,du .
 \]
-Thus
+Including the derivative of the resolvent, we obtain
 \[
  g'(t)=c_s\int_0^\infty u^s
  \sum_{i\in H_t,\ j}\left(t^{s-1}\frac{m_j}{x_j}
@@ -59,6 +69,7 @@ The terms with both indices in \(H_t\) cancel in pairs, since the coefficient th
 \end{equation}
 These calculations hold on each of the finitely many intervals of smoothness. Between the two extreme eigenvalues, \(E_t\) is uniformly positive definite, hence \(R_t=O((1+u)^{-1})\) and \(\partial_t R_t=O(u(1+u)^{-2})\) uniformly. This justifies differentiation, continuity at the breakpoints and the vanishing boundary terms.
 
+\textbf{Step 3. Integrating the derivative.}
 For fixed \(u>0\), set \(L_t=I-E_t\) and \(h_j(t)=((R_t-R)/u)_{jj}\). The resolvent identities imply
 \begin{equation}
  R L_t R\ \preceq\ (R_t-R)/u\ \preceq\ R_t L_t R_t .
@@ -73,7 +84,7 @@ For \(t\ge x_j\) the sum in \eqref{eq:dcut} with second index \(j\) is therefore
  t^{s-1}(R_t L_t R_t)_{jj}-(t^s-x_j^s)h_j'(t)
  \ \ge\ t^{s-1}h_j(t)-(t^s-x_j^s)h_j'(t).
 \]
-Integrate this inequality from \(x_j\) to \(\max_i x_i\). The boundary term at the lower endpoint vanishes because \(t^s-x_j^s=0\), and at the upper endpoint because \(R_t=R\). Using \eqref{eq:cut} once more, the result is bounded below by
+We integrate from $x_j$ to $\max_i x_i$ and integrate the term containing $h_j^\prime$ by parts. The boundary term at the lower endpoint vanishes because \(t^s-x_j^s=0\), and at the upper endpoint because \(R_t=R\). Using \eqref{eq:cut} once more, the result is bounded below by
 \begin{equation}
  (1+s)\int_{x_j}^{\max_i x_i} t^{s-1}h_j(t)\,dt
  \ \ge\ \frac1s\sum_{x_i>x_j}|R_{ij}|^2
@@ -86,9 +97,19 @@ The bracket in \eqref{eq:pair} is at least \((x_i^{s/2}-x_j^{s/2})^2\). For \(r=
 \(2(r^{s/2}-1)\ge s(1-r^{-1})\), which follows from \(e^z\ge1+z\) and \(\log r\ge1-1/r\).
 The nonnegativity in \eqref{eq:dcut} permits Tonelli's theorem. Integrating \eqref{eq:dcut} over \(t\), using \eqref{eq:pair} and summing over \(j\), gives
 \[
- \operatorname{tr}X^s K^{s-1}-\operatorname{tr}XP^{s-1}
+ \tr(X^s K^{s-1})-\tr(XP^{s-1})
  \ge\frac{c_s}{s}\int_0^\infty u^s
         \sum_{x_i>x_j}(x_i^{s/2}-x_j^{s/2})^2|R_{ij}|^2\,du.
 \]
-The sum over unordered pairs is exactly \(\operatorname{tr}(X^sR^2)-\operatorname{tr}(ZRZR)\). Apply \eqref{eq:sc} to the first trace and cancel it from both sides. This proves \eqref{eq:weight}.
+Since $R$ is Hermitian, we have
+\[
+ \sum_{x_i>x_j}(x_i^{s/2}-x_j^{s/2})^2|R_{ij}|^2
+ =\tr(X^sR^2)-\tr(ZRZR).
+\]
+Taking $P=K$ in \eqref{eq:sc}, we also obtain
+\[
+ \frac{c_s}{s}\int_0^\infty u^s\tr(X^sR^2)\dd u
+ =\tr(X^sK^{s-1}).
+\]
+After cancelling $\tr(X^sK^{s-1})$, we obtain \eqref{eq:weight}.
 \end{proof}

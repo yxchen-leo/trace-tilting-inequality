@@ -1,5 +1,5 @@
 A trace inequality for positive matrices and a commutator remainder
-Software and manuscript, version 1.0.0
+Software and manuscript, version 1.1.0
 
 Copyright 2026 Chen Yanxi for the new material.
 The Lean development, computation programs, verification and build scripts,
@@ -24,4 +24,12 @@ https://github.com/yxchen-leo/open-math-agents/tree/2d587124cbbe45ac7a3f588fcdef
 Changes in this edition include splitting the proof into modules, porting to
 Lean 4.35.0, adding independent paper statements and providing verification
 tools. The original contributors retain credit for their respective work.
-OpenAI Codex (GPT-6) was used extensively. See docs/contributions.md.
+OpenAI Codex (GPT-6) was used extensively.
+
+The five proof modules in lean/TraceTilting/Strong come from the separate
+Apache-2.0 development by Chen Yanxi at
+https://github.com/yxchen-leo/trace-tilting-inequality/tree/f612a79e59f215e295ce0cbb3816320b5097c249
+The diagonal statement adapts the formulation by Genbox in
+https://github.com/lefttosolve2/open-math-agents/pull/82481
+OpenAI Codex (gpt-6.3-astra) assisted with the added proofs and revision.
+See docs/contributions.md.

@@ -86,7 +86,7 @@ def environment(work: Path, mathlib: Path | None) -> tuple[dict, dict]:
 def inspect(audit: dict, config: dict, files: dict) -> list[str]:
     targets = config["theorem_names"]
     names = [*targets, *audit["additional_theorems"]]
-    need(len(targets) == 3 and len(names) == 20 and len(set(names)) == len(names)
+    need(len(targets) == 12 and len(names) == 45 and len(set(names)) == len(names)
          and all(re.fullmatch(r"[A-Za-z0-9_.]+", n) for n in names),
          "Invalid or incomplete list of theorems")
     need(config["challenge_module"] == "Challenge" and config["solution_module"] == "Solution"
@@ -101,11 +101,12 @@ def inspect(audit: dict, config: dict, files: dict) -> list[str]:
         need(name not in done and rel in files, f"Bad module {name}")
         text = (PACKAGE / rel).read_text("utf-8")
         imports = re.findall(r"(?m)^(?:public )?import (.+)$", text)
-        need(imports == row["imports"] and set(imports) <= done and "Challenge" not in imports,
+        need(imports == row["imports"] and "Challenge" not in imports
+             and all(dep in done or dep.startswith("Mathlib.") for dep in imports),
              f"Unexpected imports in {name}")
         if name == "Challenge":
-            need(imports == ["Mathlib"] and len(re.findall(r"(?m)^\s*sorry\s*$", text)) == 3,
-                 "Challenge must contain exactly the 3 independent proof obligations")
+            need(imports == ["Mathlib"] and len(re.findall(r"(?m)^\s*sorry\s*$", text)) == len(targets),
+                 "Challenge must contain exactly the listed independent proof obligations")
         else:
             forbidden = r"\b(sorry|admit|sorryAx|axiom|native_decide|ofReduceBool|ofReduceNat|unsafe)\b"
             need(not re.search(forbidden, text), f"Unexpected proof shortcut in {name}")
@@ -130,9 +131,9 @@ def compile_modules(audit: dict, work: Path, lean: Path, env: dict) -> None:
         need(not result.returncode and obj.is_file(), result.stdout or f"Failed {module}")
         warnings = [line for line in result.stdout.splitlines() if "warning:" in line]
         if module == "Challenge":
-            need(len(warnings) == 3 and all("declaration uses " in line and "sorry" in line
+            need(len(warnings) == len(load("comparator.json")["theorem_names"]) and all("declaration uses " in line and "sorry" in line
                                            for line in warnings), result.stdout)
-            print("Challenge contains 3 intentional placeholders outside the proof graph.")
+            print("Challenge contains intentional placeholders outside the proof graph.")
         else:
             need(not warnings, result.stdout)
 

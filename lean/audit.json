@@ -31,10 +31,87 @@
       ]
     },
     {
+      "module": "TraceTilting.Strong.Cutoff",
+      "imports": [
+        "Mathlib.Analysis.Matrix.Order",
+        "Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Order",
+        "Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.IntegralRepresentation",
+        "Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Isometric",
+        "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Integrals.Log",
+        "Mathlib.MeasureTheory.Integral.Prod",
+        "Mathlib.MeasureTheory.Integral.IntegralEqImproper",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Deriv",
+        "Mathlib.Analysis.Calculus.Deriv.Inv",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.GCongr",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.FunProp",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.ByContra"
+      ]
+    },
+    {
+      "module": "TraceTilting.Strong.Moment",
+      "imports": [
+        "TraceTilting.Strong.Cutoff"
+      ]
+    },
+    {
+      "module": "TraceTilting.Strong.Hierarchy",
+      "imports": [
+        "TraceTilting.Strong.Moment"
+      ]
+    },
+    {
+      "module": "TraceTilting.Strong.Energy",
+      "imports": [
+        "TraceTilting.Strong.Hierarchy"
+      ]
+    },
+    {
+      "module": "TraceTilting.Strong.Equality",
+      "imports": [
+        "TraceTilting.Strong.Energy"
+      ]
+    },
+    {
+      "module": "TraceTilting.Bridge",
+      "imports": [
+        "TraceTilting.Equality",
+        "TraceTilting.Strong.Equality"
+      ]
+    },
+    {
+      "module": "TraceTilting.Examples",
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    {
+      "module": "TraceTilting.Weighted",
+      "imports": [
+        "TraceTilting.Strong.Equality"
+      ]
+    },
+    {
+      "module": "TraceTilting.Rank",
+      "imports": [
+        "TraceTilting.Strong.Equality",
+        "Mathlib.Tactic.FinCases"
+      ]
+    },
+    {
       "module": "TraceTilting",
       "imports": [
         "TraceTilting.Equality",
-        "TraceTilting.LogGap"
+        "TraceTilting.LogGap",
+        "TraceTilting.Bridge",
+        "TraceTilting.Examples",
+        "TraceTilting.Weighted",
+        "TraceTilting.Rank"
       ]
     },
     {
@@ -67,6 +144,22 @@
     "MO431996.right_zero",
     "MO431996.comparison_iff",
     "MO431996.mo431996",
-    "MO431996.mo431996_equality"
+    "MO431996.mo431996_equality",
+    "TraceStrong.weighted",
+    "TraceStrong.log_gap_ordered",
+    "TraceStrong.matrix_gap",
+    "TraceStrong.weighted_stability",
+    "TraceStrong.tilt_stable",
+    "TraceStrong.hierarchy_equality",
+    "TraceStrong.stable_equality",
+    "TraceStrong.theorem12",
+    "TraceStrong.optimal",
+    "TraceBridge.resolvent",
+    "TraceBridge.weighted_integral",
+    "TraceExamples.matrix_example",
+    "TraceExamples.matrix_reduction",
+    "TraceExamples.rank_one",
+    "TraceExamples.diagonal",
+    "TraceBridge.from_sharp"
   ]
 }

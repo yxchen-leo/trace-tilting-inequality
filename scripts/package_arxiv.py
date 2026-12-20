@@ -19,7 +19,7 @@ for the article, its TeX sources and rendered copies. The software in this
 directory is under the Apache License, Version 2.0. See LICENSE, NOTICE and
 lean/UPSTREAM-NOTICE.txt for attribution, changes and license scope.
 
-The self-contained interface is in lean/Challenge.lean. Its 3 placeholders
+The self-contained interface is in lean/Challenge.lean. Its 12 placeholders
 belong to the question only. The answers are in lean/Solution.lean. Each
 interface is compiled separately. The scripts need Python 3.10+, Git, and
 the Lean installation selected by lean/lean-toolchain.
@@ -56,7 +56,7 @@ def gather() -> dict[str, bytes]:
              "scripts/check_comparator.py", "scripts/check_lean.py",
              "scripts/check_computations.py", "computations/finite.py",
              "computations/expected.txt"]
-    files += [p.relative_to(ROOT).as_posix() for pattern in ("lean/*.lean", "lean/TraceTilting/*.lean")
+    files += [p.relative_to(ROOT).as_posix() for pattern in ("lean/*.lean", "lean/TraceTilting/**/*.lean")
               for p in ROOT.glob(pattern)]
     files.extend(p.relative_to(ROOT).as_posix() for p in (ROOT / "computations").glob("*.py")
                  if p.name != "finite.py")

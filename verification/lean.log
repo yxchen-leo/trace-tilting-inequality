@@ -13,13 +13,31 @@ BUILD TraceTilting.Resolvent
 BUILD TraceTilting.FractionalPowers
 BUILD TraceTilting.Equality
 BUILD TraceTilting.LogGap
+BUILD TraceTilting.Strong.Cutoff
+BUILD TraceTilting.Strong.Moment
+BUILD TraceTilting.Strong.Hierarchy
+BUILD TraceTilting.Strong.Energy
+BUILD TraceTilting.Strong.Equality
+BUILD TraceTilting.Bridge
+BUILD TraceTilting.Examples
+BUILD TraceTilting.Weighted
+BUILD TraceTilting.Rank
 BUILD TraceTilting
 BUILD Solution
 BUILD Challenge
-Challenge contains 3 intentional placeholders outside the proof graph.
+Challenge contains intentional placeholders outside the proof graph.
 AXIOMS TraceTiltingClaim.log_gap [Classical.choice, Quot.sound, propext]
 AXIOMS TraceTiltingClaim.inequality [Classical.choice, Quot.sound, propext]
 AXIOMS TraceTiltingClaim.equality [Classical.choice, Quot.sound, propext]
+AXIOMS TraceTiltingClaim.commutator_bound [Classical.choice, Quot.sound, propext]
+AXIOMS TraceTiltingClaim.stability [Classical.choice, Quot.sound, propext]
+AXIOMS TraceTiltingClaim.optimal_coefficient [Classical.choice, Quot.sound, propext]
+AXIOMS TraceTiltingClaim.resolvent [Classical.choice, Quot.sound, propext]
+AXIOMS TraceTiltingClaim.weighted_integral [Classical.choice, Quot.sound, propext]
+AXIOMS TraceTiltingClaim.matrix_example [Classical.choice, Quot.sound, propext]
+AXIOMS TraceTiltingClaim.matrix_reduction [Classical.choice, Quot.sound, propext]
+AXIOMS TraceTiltingClaim.rank_one [Classical.choice, Quot.sound, propext]
+AXIOMS TraceTiltingClaim.diagonal [Classical.choice, Quot.sound, propext]
 AXIOMS TraceGap.lower_sinh [Classical.choice, Quot.sound, propext]
 AXIOMS TraceGap.sinh_half_log [Classical.choice, Quot.sound, propext]
 AXIOMS TraceGap.log_gap [Classical.choice, Quot.sound, propext]
@@ -37,9 +55,25 @@ AXIOMS MO431996.right_zero [Classical.choice, Quot.sound, propext]
 AXIOMS MO431996.comparison_iff [Classical.choice, Quot.sound, propext]
 AXIOMS MO431996.mo431996 [Classical.choice, Quot.sound, propext]
 AXIOMS MO431996.mo431996_equality [Classical.choice, Quot.sound, propext]
+AXIOMS TraceStrong.weighted [Classical.choice, Quot.sound, propext]
+AXIOMS TraceStrong.log_gap_ordered [Classical.choice, Quot.sound, propext]
+AXIOMS TraceStrong.matrix_gap [Classical.choice, Quot.sound, propext]
+AXIOMS TraceStrong.weighted_stability [Classical.choice, Quot.sound, propext]
+AXIOMS TraceStrong.tilt_stable [Classical.choice, Quot.sound, propext]
+AXIOMS TraceStrong.hierarchy_equality [Classical.choice, Quot.sound, propext]
+AXIOMS TraceStrong.stable_equality [Classical.choice, Quot.sound, propext]
+AXIOMS TraceStrong.theorem12 [Classical.choice, Quot.sound, propext]
+AXIOMS TraceStrong.optimal [Classical.choice, Quot.sound, propext]
+AXIOMS TraceBridge.resolvent [Classical.choice, Quot.sound, propext]
+AXIOMS TraceBridge.weighted_integral [Classical.choice, Quot.sound, propext]
+AXIOMS TraceExamples.matrix_example [Classical.choice, Quot.sound, propext]
+AXIOMS TraceExamples.matrix_reduction [Classical.choice, Quot.sound, propext]
+AXIOMS TraceExamples.rank_one [Classical.choice, Quot.sound, propext]
+AXIOMS TraceExamples.diagonal [Classical.choice, Quot.sound, propext]
+AXIOMS TraceBridge.from_sharp [Classical.choice, Quot.sound, propext]
 EXPORT Challenge with dependencies
 EXPORT Solution with dependencies
-Lake.Check matched 3 statements and checked 20 theorem dependencies.
+Lake.Check matched 12 statements and checked 45 theorem dependencies.
 REPLAY exported solution in an empty kernel environment
 Lean default kernel accepts the solution
-PASS 8 fresh builds, 20 axiom reports, 3 statement comparisons and kernel replay.
+PASS 17 fresh builds, 45 axiom reports, 12 statement comparisons and kernel replay.

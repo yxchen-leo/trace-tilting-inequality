@@ -4,7 +4,16 @@
   "theorem_names": [
     "TraceTiltingClaim.log_gap",
     "TraceTiltingClaim.inequality",
-    "TraceTiltingClaim.equality"
+    "TraceTiltingClaim.equality",
+    "TraceTiltingClaim.commutator_bound",
+    "TraceTiltingClaim.stability",
+    "TraceTiltingClaim.optimal_coefficient",
+    "TraceTiltingClaim.resolvent",
+    "TraceTiltingClaim.weighted_integral",
+    "TraceTiltingClaim.matrix_example",
+    "TraceTiltingClaim.matrix_reduction",
+    "TraceTiltingClaim.rank_one",
+    "TraceTiltingClaim.diagonal"
   ],
   "definition_names": [],
   "permitted_axioms": [

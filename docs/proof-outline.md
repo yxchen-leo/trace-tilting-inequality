@@ -21,9 +21,9 @@ Here $M\gt0$ bounds the operator norm of $X+Y$, the brackets denote a commutator
 
 1. Section 2 applies Cauchy–Schwarz to positive quadratic forms and their inverses. The scalar comparison on eigenvectors yields a trace inequality for each positive resolvent parameter.
 
-2. Integrating the resolvent inequalities gives the spectral power inequality. The equality case forces the product of the two positive compressions to vanish.
+2. Integrating the resolvent inequalities gives the spectral power inequality. At equality, the product of the two positive semidefinite matrices vanishes.
 
-3. Sections 3 and 4 use spectral cutoffs and a positive mixture of scalar resolvents. A strict gap for the logarithmic mean measures the off-diagonal contribution. The matrix steps of this second argument are on paper.
+3. Sections 3 and 4 use spectral cutoffs and a positive mixture of scalar resolvents. A strict gap for the logarithmic mean measures the off-diagonal contribution. The formal proof uses finite increments for the cutoff and a separate limit argument for singular matrices.
 
 ## Source sections
 
@@ -37,6 +37,8 @@ Here $M\gt0$ bounds the operator norm of $X+Y$, the brackets denote a commutator
 
 Exact arithmetic verifies 5,940 resolvent comparisons and 3,320 tests of the half-power rank-one formula. The scalar gap is proved independently in Lean.
 
-The formal development uses the finite complex matrix order and real spectral powers. The trace on the right is written in cyclic order. The spectral cutoff proof, matrix remainder, sharp coefficient and its equality criterion in Theorem 1.2 are paper results. The scalar gap alone does not entail the matrix theorem.
+The comparison of the uncorrected traces in Theorem 1.1 is proved twice. The direct proof integrates the pointwise comparison in Proposition 2.1. The second proof, `TraceBridge.from_sharp`, discards a nonnegative remainder in Theorem 1.2 and uses the bound on the leading coefficient. Both work for singular inputs.
+
+The [stability estimate](stability.md) goes further than the manuscript. The [theorem map](theorem-map.md) distinguishes the formal statements from the particular derivations on paper.
 
 The [replication programs](../computations/README.md) document their inputs and methods. See [reproduction](reproducibility.md) for the checks on the Lean development and manuscript.

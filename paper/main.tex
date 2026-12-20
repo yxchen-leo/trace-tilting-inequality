@@ -5,17 +5,16 @@ pdfsubject={Functional Analysis},
 pdfkeywords={trace inequality, fractional power, resolvent, positive semidefinite matrix, Lean}}
 \title[A trace inequality and a commutator remainder]{A trace inequality for positive matrices\\ and a commutator remainder}
 \author{Chen Yanxi}
-\date{December 16, 2026\qquad\textcopyright\ 2026 Chen Yanxi. All rights reserved}
+\date{December 16, 2026. Revised December 20, 2026\qquad\textcopyright\ 2026 Chen Yanxi. All rights reserved}
 \subjclass[2020]{Primary 15A45. Secondary 47A63, 03B35}
 \keywords{trace inequality, fractional power, resolvent, positive semidefinite matrix, Lean}
 \begin{document}
 \begin{abstract}
-Let $A,B,C$ be positive semidefinite matrices with $A+B=I$. Put $X=CAC$ and $Y=CBC$.
-For $0<s<1$ we give a resolvent proof of the inequality
-$\operatorname{tr}(X^{1+s}B)\le\operatorname{tr}(XY^s)$ and characterize equality by $XY=0$.
-This argument is formalized in Lean~4.
-Cheng and Liu obtained the optimal factor $s^s(1-s)^{1-s}$ multiplying the right-hand side.
-We give a proof of the sharp estimate that retains a remainder proportional to the squared Hilbert--Schmidt norm of $[X^{1+s/2},Y]$. It gives the equality cases for the sharp estimate even when the matrices are singular.
+For complex positive semidefinite matrices $A,B,C$ with $A+B=I$, put $X=CAC$ and $Y=CBC$.
+We give a resolvent proof of $\tr(X^{1+s}B)\le\tr(XY^s)$ for $0<s<1$ and show that equality holds exactly when $XY=0$.
+Cheng and Liu proved that the optimal factor on the right is $s^s(1-s)^{1-s}$.
+We show that the difference between the two sides of their sharp inequality bounds the squared Hilbert--Schmidt norm of $[X^{1+s/2},Y]$ divided by $24M^3$, where $M>0$ bounds the operator norm of $C^2$.
+We characterize equality in both sharp inequalities, including for singular matrices.
 \end{abstract}
 \maketitle
 
