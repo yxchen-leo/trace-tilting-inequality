@@ -1,18 +1,35 @@
-Commutator remainders for the sharp trace tilting inequality
-Copyright 2026 Chen Yanxi
-Distributed under the Apache License, Version 2.0.
-The separately linked manuscript is outside this snapshot.
+A trace inequality for positive matrices and a commutator remainder
+Lean sources of repository release v1.2.0
 
-The earlier work on MO431996 arose from a question by gondolf and comments by
-Joseph Van Name on MathOverflow. Hao-Chung Cheng and Po-Chieh Liu established
-the sharp uncorrected comparison. See lean/README.md for the precise claims.
+Copyright 2026 Chen Yanxi for the new material.
+The files in this snapshot are distributed under the Apache License,
+Version 2.0. The separately linked manuscript is outside this snapshot.
 
-This edition replaces the earlier proof modules and selected statements with
-a formalization of the quantitative comparison and extensions. The new proof
-uses Mathlib directly and does not import the previous solution. We retain
-the upstream notice for the earlier Left to Solve work, including the credit
-to Guillaume Baud and the Left to Solve contributors in lean/UPSTREAM-NOTICE.txt.
-That file describes the upstream repository's licensing.
+This software includes modified material from Left to Solve.
+Copyright 2026 Guillaume Baud and the Left to Solve contributors.
+The original upstream notice is reproduced in lean/UPSTREAM-NOTICE.txt.
+The licensing description in that file refers to its upstream repository.
+The notices in the Lean sources identify individual contributors.
 
-OpenAI Codex (GPT-6) was used extensively. The formalization metadata and
-project README describe its role and the relationship to previous work.
+MO431996. gondolf posed the question. Joseph Van Name proposed the sharper
+factor. Hao-Chung Cheng and Po-Chieh Liu proved that factor in Proposition
+5 of Sharp Tilting Inequalities.
+
+The public precursor is at
+https://github.com/yxchen-leo/open-math-agents/tree/2d587124cbbe45ac7a3f588fcdef7306888d702f/research/mo-431996
+
+Changes in this edition include splitting the proof into modules, porting to
+Lean 4.35.0, adding independent paper statements and providing verification
+tools in the full release. The original contributors retain credit for their respective work.
+OpenAI Codex (GPT-6) was used extensively.
+
+The five proof modules in lean/TraceTilting/Strong come from the separate
+Apache-2.0 development by Chen Yanxi at
+https://github.com/yxchen-leo/trace-tilting-inequality/tree/f612a79e59f215e295ce0cbb3816320b5097c249
+The diagonal statement adapts the formulation by Genbox in
+https://github.com/lefttosolve2/open-math-agents/pull/82481
+OpenAI Codex (gpt-6.3-astra) assisted with the added proofs and revision.
+See the full release for contribution details.
+
+Full source and development history
+https://github.com/yxchen-leo/trace-tilting-inequality/tree/5c1f2587146a71fe2c2ab74c0e80ff73b3a7a603
