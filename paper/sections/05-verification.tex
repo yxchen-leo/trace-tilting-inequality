@@ -18,17 +18,17 @@ For $0<q<p$ we have $0<d<r$, so the remainder is positive. At $q=0$ we have $XY=
 
 \subsection*{Scope of the formalization}
 
-The \href{https://github.com/yxchen-leo/trace-tilting-inequality}{Lean~4 development} proves Theorems~\ref{t:unit} and~\ref{t:strong} for complex matrices indexed by a finite type. For Theorem~\ref{t:unit} the comparison $z\le w$ in $\C$ means $\Re z\le\Re w$ and $\Im z=\Im w$. The two traces are real. An earlier formal proof of the coefficient-one inequality is recorded in~\cite{formal}. The diagonal formulation discussed there covers only the commuting case.
+In the \href{https://github.com/yxchen-leo/trace-tilting-inequality}{Lean proofs}, Theorem~\ref{t:unit} holds for any finite index type. Its complex traces are real and the order compares their real parts with equal imaginary parts. We also verify the diagonal case from Left to Solve~\cite{formal} separately.
 
-The formal proof of Proposition~\ref{p:res} includes \eqref{eq:res} in the displayed order and the implication from equality at one $t>0$. The proof of Theorem~\ref{t:strong} includes Lemma~\ref{lem:weight} and uses a stronger estimate for the logarithmic mean. Lemma~\ref{l:loggap} is also proved separately. For the rank-one family, the Lean proofs verify the matrix identities, the reduction to a scalar inequality and its equality criterion for all real $p>0$ and $0\le q\le p$.
+The \href{https://github.com/yxchen-leo/trace-tilting-inequality/blob/main/docs/theorem-map.md}{theorem map} covers all numbered results and formulas. Lean proves \eqref{eq:dcut} by integrating the two bounds in Step~2. It proves Lemma~\ref{lem:weight} by finite increments and recovers \eqref{eq:mixture} and \eqref{eq:finish} by inverting the parameter. The rank-one calculation holds for real $p\ge q\ge0$, $p>0$.
 
-The accompanying computations use rational arithmetic. We checked \eqref{eq:res} and its equality criterion $XY=0$ in $5{,}940$ cases with
+Both Lean and Python check \eqref{eq:res} and its equality case $XY=0$ on $5{,}940$ rational inputs
 \[
- A=\tfrac14\begin{pmatrix}i&h\\h&j\end{pmatrix},\qquad
- C=\begin{pmatrix}a&b\\ b&c\end{pmatrix},\qquad
- t\in\{1/7,1,11/2\}.
+ A=\tfrac14\begin{pmatrix}i&h\\h&j\end{pmatrix},\quad
+ C=\begin{pmatrix}a&b\\ b&c\end{pmatrix},\quad
+ t\in\{1/7,1,11/2\},\quad B=I-A .
 \]
-We used all integers $0\le i,j\le4$, $|h|\le2$, $0\le a,c\le3$ and $|b|\le3$ for which $0\preceq A\preceq I$ and $C\succeq0$, with $B=I-A$. We also tested the commutator norm and the scalar inequality, including equality, on the $3{,}320$ integer pairs $1\le p\le80$, $0\le q\le p$.
+We take all integers $0\le i,j\le4$, $|h|\le2$, $0\le a,c\le3$, $|b|\le3$ with $0\preceq A\preceq I$, $C\succeq0$. Both checks also verify the scalar inequality and its equality cases for the $3{,}320$ integer pairs $1\le p\le80$, $0\le q\le p$. Python checks the commutator norm on this grid.
 
-\subsection*{Attribution and use of computational tools}
-OpenAI Codex (GPT-6) was used extensively to develop the arguments, write and test the Lean code, check examples, search the literature and draft this article. OpenAI Codex (\tx{gpt-6.3-astra}) assisted with the revised exposition, additional Lean proofs and verification.
+\subsection*{Computational assistance}
+We used OpenAI Codex (GPT-6) extensively for proofs, Lean code, examples, literature searches and writing. Further work with \tx{gpt-6.3-astra} included revision, formalization and verification.

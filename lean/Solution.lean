@@ -182,5 +182,202 @@ theorem diagonal (m : ℕ) (a b c : Fin m → ℝ) (s : ℝ)
       ∑ i, (c i * b i * c i) ^ s * (c i * a i * c i) := by
   exact TraceExamples.diagonal m a b c s ha hb hc hab hs hs'
 
+open MeasureTheory Set
+
+/-- Equation (2.2). The trace comparison before cyclic rearrangement, with the necessary condition for equality. -/
+theorem diagonal_trace {A B C : Mat} (ha : A.PosSemidef) (hb : B.PosSemidef)
+    (hc : C.PosSemidef) (hab : A+B=1) {t : ℝ} (ht : 0 < t) :
+    let X := C*A*C
+    let Y := C*B*C
+    let R := CFC.sqrt A * C
+    let D := R * CFC.sqrt A
+    let G := R * (t • (1 : Mat) + X)⁻¹ * Rᴴ
+    let T := R * (t • (1 : Mat) + Y)⁻¹ * Rᴴ
+    t * T.trace.re ≤ t * G.trace.re + (D*G*D).trace.re ∧
+    (t * T.trace.re = t * G.trace.re + (D*G*D).trace.re → X*Y=0) := by
+  exact TraceBridge.diagonal_trace ha hb hc hab ht
+
+/-- Equation (3.1). Two matrix-valued resolvent integrals for a positive definite matrix, including convergence and normalization. -/
+theorem spectral_resolvents {P : Mat} (hp : P.PosDef)
+    {s : ℝ} (hs : 0 < s) (hs' : s < 1) :
+    let β := ∫ t in Ioi (0:ℝ), t^(s-1)/(t+1)
+    let f := fun t : ℝ => t^(s-1) • (P + t • (1 : Mat))⁻¹
+    let g := fun t : ℝ => t^s • ((P + t • (1 : Mat))⁻¹)^2
+    0 < β ∧ IntegrableOn f (Ioi 0) ∧ IntegrableOn g (Ioi 0) ∧
+    β⁻¹ • (∫ t in Ioi (0:ℝ), f t) = P^(s-1) ∧
+    β⁻¹ • (∫ t in Ioi (0:ℝ), g t) = s • P^(s-1) := by
+  exact TraceBridge.spectral_resolvents hp hs hs'
+
+/-- Equation (3.3). Derivative of the integral between spectral cutoffs, in an eigenbasis of X. -/
+theorem cutoff_derivative {K : Mat} (hk : K.PosDef) {x : n → ℝ} (hx : ∀ i, 0 < x i)
+    {s t : ℝ} (hs : 0 < s) (hs' : s < 1) (ht : 0 < t) (he : ∀ i, t ≠ x i) :
+    let β := ∫ u in Ioi (0:ℝ), u^(s-1)/(u+1)
+    let R := fun z u : ℝ =>
+      (K + u • Matrix.diagonal (fun i => ((min (x i) z / x i : ℝ) : ℂ)))⁻¹
+    let f := fun z u : ℝ => u^(s-1) *
+      ((Matrix.diagonal (fun i => (((min (x i) z)^s : ℝ) : ℂ))) * R z u).trace.re
+    let d := fun u : ℝ => u^s * (∑ i, ∑ j,
+      (if t < x i ∧ x j ≤ t then t^(s-1) - (x j)^s/(x i) else 0) *
+        Complex.normSq (R t u i j))
+    0 < β ∧ IntegrableOn (f t) (Ioi 0) ∧ IntegrableOn d (Ioi 0) ∧
+      HasDerivAt (fun z => β⁻¹ * (∫ u in Ioi (0:ℝ), f z u))
+        (β⁻¹ * ∫ u in Ioi (0:ℝ), d u) t := by
+  exact TraceBridge.cutoff_derivative hk hx hs hs' ht he
+
+/-- Equation (3.3). Each summand is nonnegative, including at the lower endpoint. -/
+theorem cutoff_sign {t x y s : ℝ} (hs : 0 < s) (hy : 0 < y) (hyt : y ≤ t)
+    (htx : t < x) (v : ℂ) :
+    0 ≤ (t^(s-1) - y^s/x) * Complex.normSq v := by
+  exact TraceBridge.cutoff_sign hs hy hyt htx v
+
+/-- Equation (3.4). Both Loewner inequalities, valid for any positive semidefinite E. -/
+theorem cutoff_order {K E : Mat} (hk : K.PosDef) (he : E.PosSemidef)
+    {u : ℝ} (hu : 0 < u) :
+    let R := (K + u • (1 : Mat))⁻¹
+    let T := (K + u • E)⁻¹
+    let L := 1 - E
+    R * L * R ≤ u⁻¹ • (T - R) ∧ u⁻¹ • (T - R) ≤ T * L * T := by
+  exact TraceBridge.cutoff_order hk he hu
+
+/-- Section 3, Step 3. Derivative of one diagonal entry after subtraction and division by u. -/
+theorem resolvent_derivative {K : Mat} (hk : K.PosDef) {x : n → ℝ} (hx : ∀ i, 0 < x i)
+    {t u : ℝ} (hu : 0 < u) (ht : 0 < t) (he : ∀ i, t ≠ x i) (j : n) :
+    let R := (K + u • (1 : Mat))⁻¹
+    let T := fun z : ℝ =>
+      (K + u • Matrix.diagonal (fun i => ((min (x i) z / x i : ℝ) : ℂ)))⁻¹
+    HasDerivAt (fun z => (T z j j - R j j).re / u)
+      (-(∑ i, if t < x i then Complex.normSq (T t i j) / x i else 0)) t := by
+  exact TraceBridge.resolvent_derivative hk hx hu ht he j
+
+/-- Equation (3.5). The integrated lower bound for one column and any common upper endpoint. -/
+theorem cutoff_row {K : Mat} (hk : K.PosDef) {x : n → ℝ} (hx : ∀ i, 0 < x i)
+    {u b s : ℝ} (hu : 0 < u) (hb : ∀ i, x i ≤ b) (hs : 0 < s) (j : n) :
+    let R := (K + u • (1 : Mat))⁻¹
+    let h := fun t : ℝ =>
+      let E := Matrix.diagonal fun i => ((min (x i) t / x i : ℝ) : ℂ)
+      ((K + u • E)⁻¹ j j - R j j).re / u
+    IntegrableOn (fun t => t^(s-1)*h t) (Ioc (x j) b) ∧
+    s⁻¹ * (∑ i, Complex.normSq (R i j) * (if x j < x i then
+      (x i)^s - (1+s)*(x j)^s + s*(x j)^(s+1)/x i else 0)) ≤
+        (1+s) * ∫ t in Ioc (x j) b, t^(s-1)*h t := by
+  exact TraceBridge.cutoff_row hk hx hu hb hs j
+
+/-- Equation (4.2). Convergence and eigenbasis expansion for every nonnegative mixture parameter. -/
+theorem trace_kernel {X Y : Mat} (hx : X.PosDef) (hy : Y.PosSemidef)
+    (s : ℝ) {r : ℝ} (hr : 0 ≤ r) {U : unitaryGroup n ℂ} {a : n → ℝ}
+    (hU : (U : Mat)ᴴ * (X + r • Y) * (U : Mat) = Matrix.diagonal (fun i => (a i : ℂ))) :
+    let W := X^(1+s/2)
+    let f := fun t : ℝ =>
+      let R := (X + r • Y + t • (1 : Mat))⁻¹
+      (W * R * W * R).trace.re
+    (∀ i, 0 < a i) ∧ IntegrableOn f (Ioi 0) ∧
+      (∫ t in Ioi (0:ℝ), f t) =
+        ∑ i, ∑ j, Complex.normSq (((U : Mat)ᴴ * W * (U : Mat)) i j) *
+          (if a i = a j then (a i)⁻¹ else (Real.log (a i) - Real.log (a j))/(a i - a j)) := by
+  exact TraceBridge.trace_kernel hx hy s hr hU
+
+/-- Equation (4.3). Equality of the two scalar integrals, including the diagonal value and strictness off the diagonal. -/
+theorem reciprocal_means {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
+    let f := fun t : ℝ => 1 / ((a+t)*(b+t))
+    let g := fun t : ℝ => 1 / (t*a+(1-t)*b)
+    let m := if a = b then 1 / a else (Real.log a - Real.log b) / (a-b)
+    IntegrableOn f (Ioi 0) ∧ IntegrableOn g (Ioc 0 1) ∧
+    (∫ t in Ioi (0:ℝ), f t) = m ∧ (∫ t in Ioc (0:ℝ) 1, g t) = m ∧
+    m ≤ 1 / Real.sqrt (a*b) ∧ (m = 1 / Real.sqrt (a*b) ↔ a = b) := by
+  exact TraceBridge.reciprocal_means ha hb
+
+/-- Equations (4.4) and (4.5). The two trace comparisons and the commutator lower bound. -/
+theorem logarithmic_step {X Y : Mat} (hx : X.PosDef) (hy : Y.PosSemidef)
+    (s : ℝ) {M : ℝ} (_hm : 0 < M) (hM : ‖X+Y‖ ≤ M) :
+    let W := X^(1+s/2)
+    let D := (X+Y)^(-(1:ℝ)/2)
+    let A := W*Y-Y*W
+    let f := fun t : ℝ =>
+      let R := (X + Y + t • (1 : Mat))⁻¹
+      (W * R * W * R).trace.re
+    IntegrableOn f (Ioi 0) ∧
+    (∫ t in Ioi (0:ℝ), f t) ≤ (W*D*W*D).trace.re ∧
+    (W*D*W*D).trace.re ≤ (X^(1+s)*D*X*D).trace.re ∧
+    (Aᴴ*A).trace.re / (24*M^3) ≤
+      (W*D*W*D).trace.re - (∫ t in Ioi (0:ℝ), f t) := by
+  exact TraceBridge.logarithmic_step hx hy s _hm hM
+
+/-- Section 4, Step 1. The exact sum of squares for the second trace comparison. -/
+theorem exchange_identity {X D : Mat} (hx : X.PosDef) (hd : D.IsHermitian) (s : ℝ)
+    {U : unitaryGroup n ℂ} {x : n → ℝ}
+    (hu : (U : Mat)ᴴ * X * (U : Mat) = Matrix.diagonal (fun i => (x i : ℂ))) :
+    let W := X^(1+s/2)
+    (X^(1+s)*D*X*D).trace.re - (W*D*W*D).trace.re =
+      1/2 * ∑ i, ∑ j, x i*x j*(x i^(s/2) - x j^(s/2))^2 *
+        Complex.normSq (((U : Mat)ᴴ*D*(U : Mat)) i j) := by
+  exact TraceBridge.exchange_identity hx hd s hu
+
+/-- Equation (4.5). The spectral sum equals the squared Hilbert–Schmidt norm and the two commutators agree. -/
+theorem spectral_commutator {X Y : Mat} (hx : X.PosSemidef) (s : ℝ)
+    {U : unitaryGroup n ℂ} {a : n → ℝ}
+    (hU : (U : Mat)ᴴ * (X + Y) * (U : Mat) = Matrix.diagonal (fun i => (a i : ℂ))) :
+    let W := X^(1+s/2)
+    let V := W*Y-Y*W
+    let D := W*(X+Y)-(X+Y)*W
+    (∑ i, ∑ j, (a i - a j)^2 * Complex.normSq (((U : Mat)ᴴ*W*(U : Mat)) i j)) =
+      (Dᴴ*D).trace.re ∧ D = V ∧ (Dᴴ*D).trace.re = (Vᴴ*V).trace.re := by
+  exact TraceBridge.spectral_commutator hx s hU
+
+/-- Equation (4.5). The remainder is strictly larger than the quadratic correction when the commutator is nonzero. -/
+theorem strict_remainder {S W : Mat} (hp : S.PosDef) (hw : W.IsHermitian)
+    {M : ℝ} (hm : 0 < M) (hM : ‖S‖ ≤ M) (hn : W*S ≠ S*W) :
+    let D := S^(-(1:ℝ)/2)
+    let A := W*S - S*W
+    let f := fun u : ℝ =>
+      let R := (S + u • (1 : Mat))⁻¹
+      (W*R*W*R).trace.re
+    (Aᴴ*A).trace.re / (24*M^3) < (W*D*W*D).trace.re - ∫ u in Ioi (0:ℝ), f u := by
+  exact TraceBridge.strict_remainder hp hw hm hM hn
+
+/-- Equations (4.6) and (4.7). Both mixture bounds and the terminal integral, with the original weight and normalization. -/
+theorem mixture_bounds {X Y : Mat} (hx : X.PosDef) (hy : Y.PosSemidef)
+    {s : ℝ} (hs : 0 < s) (hs' : s < 1) :
+    let β := ∫ t in Ioi (0:ℝ), t^(s-1)/(t+1)
+    let W := X^(1+s/2)
+    let h := fun r : ℝ => ∫ t in Ioi (0:ℝ),
+      let R := (X + r • Y + t • (1 : Mat))⁻¹
+      (W * R * W * R).trace.re
+    let f := fun r : ℝ => r^(-1-s) * (h 0 - h r)
+    let g := fun v : ℝ =>
+      (X * (v^(s-1) • (1 : Mat) - (Y+v • (1 : Mat))^(s-1))).trace.re
+    0 < β ∧ h 0 = (X^(1+s)).trace.re ∧
+    IntegrableOn f (Ioi 0) ∧ IntegrableOn g (Ioi 0) ∧
+    h 0 - h 1 ≤ (s^s*(1-s)^(1-s))*β⁻¹ * (∫ r in Ioi (0:ℝ), f r) ∧
+    β⁻¹ * (∫ r in Ioi (0:ℝ), f r) ≤ s * (∫ v in Ioi (0:ℝ), g v) ∧
+    s * (∫ v in Ioi (0:ℝ), g v) = (X * Y^s).trace.re := by
+  exact TraceBridge.mixture_bounds hx hy hs hs'
+
+/-- Section 5. Resolvent inequality and equality test on all admissible rational inputs, expressed as matrix traces. -/
+theorem rational_resolvent (i j h a c b u v : ℤ)
+    (ha : 0 ≤ i ∧ i ≤ 4 ∧ 0 ≤ j ∧ j ≤ 4 ∧ -2 ≤ h ∧ h ≤ 2)
+    (hp : h*h ≤ i*j) (hq : h*h ≤ (4-i)*(4-j))
+    (hc : 0 ≤ a ∧ a ≤ 3 ∧ 0 ≤ c ∧ c ≤ 3 ∧ -3 ≤ b ∧ b ≤ 3)
+    (hd : b*b ≤ a*c)
+    (ht : (u,v) = (1,7) ∨ (u,v) = (1,1) ∨ (u,v) = (11,2)) :
+    let A : Matrix (Fin 2) (Fin 2) ℚ := (1/4:ℚ) • !![(i:ℚ), h; h, j]
+    let C : Matrix (Fin 2) (Fin 2) ℚ := !![(a:ℚ), b; b, c]
+    let B := 1 - A
+    let X := C * A * C
+    let Y := C * B * C
+    let t := (u:ℚ) / v
+    let L := (X^2 * (t • (1 : Matrix (Fin 2) (Fin 2) ℚ) + X)⁻¹ * B).trace
+    let R := (X * Y * (t • (1 : Matrix (Fin 2) (Fin 2) ℚ) + Y)⁻¹).trace
+    0 ≤ L ∧ L ≤ R ∧ (L = R ↔ X * Y = 0) := by
+  exact TraceBridge.rational_resolvent i j h a c b u v ha hp hq hc hd ht
+
+/-- Section 5. The exact rational rank-one inequality and the two equality cases on the finite grid. -/
+theorem rank_rational (p q : ℕ) (hp : 1 ≤ p) (hp' : p ≤ 80) (hq : q ≤ p) :
+    let r : ℚ := (p:ℚ)^2+(q:ℚ)^2
+    let d : ℚ := 2*p*q
+    let m : ℚ := ((p:ℚ)+q)^2
+    let l := r*(q:ℚ)^2 + r*d^2*(r^2-d^2)/(12*m^3)
+    l ≤ d^2/2 ∧ (l = d^2/2 ↔ q = 0 ∨ q = p) := by
+  exact TraceTable.rank_rational p q hp hp' hq
+
 end TraceTiltingClaim
 end

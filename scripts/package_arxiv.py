@@ -19,7 +19,7 @@ for the article, its TeX sources and rendered copies. The software in this
 directory is under the Apache License, Version 2.0. See LICENSE, NOTICE and
 lean/UPSTREAM-NOTICE.txt for attribution, changes and license scope.
 
-The self-contained interface is in lean/Challenge.lean. Its 12 placeholders
+The self-contained interface is in lean/Challenge.lean. Its 28 placeholders
 belong to the question only. The answers are in lean/Solution.lean. Each
 interface is compiled separately. The scripts need Python 3.10+, Git, and
 the Lean installation selected by lean/lean-toolchain.

@@ -14,7 +14,7 @@ Set $t=(\log a-\log b)/2>0$. Since $\log(b/a)<b/a-1$, we have $t>(a-b)/(2M)$. Mu
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{t:strong}]
-In the first three steps we bound a difference of integrals from below using the scalar gap and from above using Lemma~\ref{lem:weight}. In the fourth we treat singular matrices and equality.
+The proof compares the endpoint values of one trace integral. The lower bound for their difference gives the commutator term. For the upper bound we express that difference as a mixture of scalar resolvents and apply Lemma~\ref{lem:weight}.
 
 \textbf{Step 1. A lower bound involving the commutator.}
 Assume first that $X>0$ and $Y\succeq0$. Write $W=X^{1+s/2}$, let $S_r=X+rY$, and define, for $r\ge0$,
@@ -79,7 +79,7 @@ with weights independent of $r$. For every $\lambda\ge0$ we have
  =\kappa_s c_s\int_0^\infty r^{-1-s}
           \left(1-\frac1{1+r\lambda}\right)\,dr .
 \]
-The maximum of \(\lambda^{1-s}/(1+\lambda)\) is \(\kappa_s\) at \((1-s)/s\). The integral follows by substitution and $c_s=c_{1-s}$ (invert the variable), with both sides zero if \(\lambda=0\). Multiplying by the weights, summing over $j$ and applying Tonelli to the nonnegative differences, we obtain
+The maximum of \(\lambda^{1-s}/(1+\lambda)\) is \(\kappa_s\) at \((1-s)/s\). For $\lambda>0$ the integral follows by substituting $u=r\lambda$ and using $c_s=c_{1-s}$, which follows by inversion. For $\lambda=0$ both sides vanish. Multiplying by the weights, summing over $j$ and applying Tonelli to the nonnegative differences, we obtain
 \begin{equation}
  h(0)-h(1)\le\kappa_s c_s\int_0^\infty r^{-1-s}(h(0)-h(r))\,dr .
  \label{eq:mixture}
@@ -131,5 +131,5 @@ We can now use \eqref{eq:rem} directly on $\operatorname{ran}C$, since $S>0$ the
  \tr(X^{1+s}B)+\frac{\norm{[W,Y]}_{\hs}^2}{24M^3}
  <\tr(X^{1+s})-h(1)\le\kappa_s\tr(XY^s).
 \]
-Here the strict inequality follows from \eqref{eq:step} and \eqref{eq:rem} on the compressed space. Only the upper bound requires the limit. The scalar power defining $W$ is injective on $[0,\infty)$, so $[W,S]=0$ is equivalent to $[X,Y]=0$. When $[X,Y]=0$, we diagonalize $X,Y$ simultaneously on $\operatorname{ran}C$. The corresponding entry of the compressed $B=DYD$ is $y/(x+y)$. For $x,y>0$, the ratio of the summands in the two traces before multiplying by $\kappa_s$ is $(y/x)^{1-s}/(1+y/x)$. It is maximal precisely at $y/x=(1-s)/s$. A zero eigenvalue in the pair gives zero on both sides. This proves the equality criterion. In every positive dimension, $A=sI$, $B=(1-s)I$ and $C=\sqrt M\, I$ give equality with $\tr(XY^s)>0$. Thus no smaller coefficient works even for a prescribed $M>0$.
+Here the strict inequality follows from \eqref{eq:step} and \eqref{eq:rem} on the compressed space. Only the upper bound requires the limit. The function $x\mapsto x^{1+s/2}$ is injective on $[0,\infty)$, so $[W,S]=0$ is equivalent to $[X,Y]=0$. When $[X,Y]=0$ we can test equality on each joint eigenspace in $\operatorname{ran}C$. The corresponding entry of the compressed $B=DYD$ is $y/(x+y)$. For $x,y>0$, the ratio of the summands in the two traces before multiplying by $\kappa_s$ is $(y/x)^{1-s}/(1+y/x)$. It is maximal precisely at $y/x=(1-s)/s$. A zero eigenvalue in the pair gives zero on both sides. This proves the equality criterion. In every positive dimension, $A=sI$, $B=(1-s)I$ and $C=\sqrt M\, I$ give equality with $\tr(XY^s)>0$. Thus no smaller coefficient works even for a prescribed $M>0$.
 \end{proof}

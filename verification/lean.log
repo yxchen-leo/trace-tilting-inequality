@@ -22,6 +22,14 @@ BUILD TraceTilting.Bridge
 BUILD TraceTilting.Examples
 BUILD TraceTilting.Weighted
 BUILD TraceTilting.Rank
+BUILD TraceTilting.FiniteTables
+BUILD TraceTilting.FiniteChecks
+BUILD TraceTilting.Spectral
+BUILD TraceTilting.Differentiation
+BUILD TraceTilting.IntegratedRow
+BUILD TraceTilting.Mixture
+BUILD TraceTilting.Diagonal
+BUILD TraceTilting.Rational
 BUILD TraceTilting
 BUILD Solution
 BUILD Challenge
@@ -38,6 +46,22 @@ AXIOMS TraceTiltingClaim.matrix_example [Classical.choice, Quot.sound, propext]
 AXIOMS TraceTiltingClaim.matrix_reduction [Classical.choice, Quot.sound, propext]
 AXIOMS TraceTiltingClaim.rank_one [Classical.choice, Quot.sound, propext]
 AXIOMS TraceTiltingClaim.diagonal [Classical.choice, Quot.sound, propext]
+AXIOMS TraceTiltingClaim.diagonal_trace [Classical.choice, Quot.sound, propext]
+AXIOMS TraceTiltingClaim.spectral_resolvents [Classical.choice, Quot.sound, propext]
+AXIOMS TraceTiltingClaim.cutoff_derivative [Classical.choice, Quot.sound, propext]
+AXIOMS TraceTiltingClaim.cutoff_sign [Classical.choice, Quot.sound, propext]
+AXIOMS TraceTiltingClaim.cutoff_order [Classical.choice, Quot.sound, propext]
+AXIOMS TraceTiltingClaim.resolvent_derivative [Classical.choice, Quot.sound, propext]
+AXIOMS TraceTiltingClaim.cutoff_row [Classical.choice, Quot.sound, propext]
+AXIOMS TraceTiltingClaim.trace_kernel [Classical.choice, Quot.sound, propext]
+AXIOMS TraceTiltingClaim.reciprocal_means [Classical.choice, Quot.sound, propext]
+AXIOMS TraceTiltingClaim.logarithmic_step [Classical.choice, Quot.sound, propext]
+AXIOMS TraceTiltingClaim.exchange_identity [Classical.choice, Quot.sound, propext]
+AXIOMS TraceTiltingClaim.spectral_commutator [Classical.choice, Quot.sound, propext]
+AXIOMS TraceTiltingClaim.strict_remainder [Classical.choice, Quot.sound, propext]
+AXIOMS TraceTiltingClaim.mixture_bounds [Classical.choice, Quot.sound, propext]
+AXIOMS TraceTiltingClaim.rational_resolvent [Classical.choice, Quot.sound, propext]
+AXIOMS TraceTiltingClaim.rank_rational [Classical.choice, Quot.sound, propext]
 AXIOMS TraceGap.lower_sinh [Classical.choice, Quot.sound, propext]
 AXIOMS TraceGap.sinh_half_log [Classical.choice, Quot.sound, propext]
 AXIOMS TraceGap.log_gap [Classical.choice, Quot.sound, propext]
@@ -71,9 +95,54 @@ AXIOMS TraceExamples.matrix_reduction [Classical.choice, Quot.sound, propext]
 AXIOMS TraceExamples.rank_one [Classical.choice, Quot.sound, propext]
 AXIOMS TraceExamples.diagonal [Classical.choice, Quot.sound, propext]
 AXIOMS TraceBridge.from_sharp [Classical.choice, Quot.sound, propext]
+AXIOMS TraceTable.M.mul_mat [Classical.choice, Quot.sound, propext]
+AXIOMS TraceTable.M.det_mat [Classical.choice, Quot.sound, propext]
+AXIOMS TraceTable.M.adj_mat [Classical.choice, Quot.sound, propext]
+AXIOMS TraceTable.M.tr_mat [Classical.choice, Quot.sound, propext]
+AXIOMS TraceTable.M.mat_zero [Classical.choice, Quot.sound, propext]
+AXIOMS TraceTable.M.den_mat [Classical.choice, Quot.sound, propext]
+AXIOMS TraceTable.M.inv_formula [Classical.choice, Quot.sound, propext]
+AXIOMS TraceTable.M.congr [Classical.choice, Quot.sound, propext]
+AXIOMS TraceTable.M.comp [Classical.choice, Quot.sound, propext]
+AXIOMS TraceTable.M.prod_zero [Classical.choice, Quot.sound, propext]
+AXIOMS TraceTable.left_trace [Classical.choice, Quot.sound, propext]
+AXIOMS TraceTable.right_trace [Classical.choice, Quot.sound, propext]
+AXIOMS TraceTable.M.eqb [Classical.choice, Quot.sound, propext]
+AXIOMS TraceTable.sum_ok [propext]
+AXIOMS TraceTable.every_check [Classical.choice, Quot.sound, propext]
+AXIOMS TraceTable.valid [Classical.choice, Quot.sound, propext]
+AXIOMS TraceTable.fraction_test [Classical.choice, Quot.sound, propext]
+AXIOMS TraceTable.checked_traces [Classical.choice, Quot.sound, propext]
+AXIOMS TraceTable.finite_resolvent [Classical.choice, Quot.sound, propext]
+AXIOMS TraceTable.symmetric_mem [Classical.choice, Quot.sound, propext]
+AXIOMS TraceTable.admissible_a [Classical.choice, Quot.sound, propext]
+AXIOMS TraceTable.admissible_c [Classical.choice, Quot.sound, propext]
+AXIOMS TraceTable.form_iff [Classical.choice, Quot.sound, propext]
+AXIOMS TraceTable.rank_each [Classical.choice, Quot.sound, propext]
+AXIOMS TraceTable.rank_scalar [Classical.choice, Quot.sound, propext]
+AXIOMS TraceTable.distinct_inputs []
+AXIOMS TraceTable.rank_rational [Classical.choice, Quot.sound, propext]
+AXIOMS TraceTable.populations []
+AXIOMS TraceTable.resolvent_count [Classical.choice, Quot.sound, propext]
+AXIOMS TraceTable.rank_count [Classical.choice, Quot.sound, propext]
+AXIOMS TraceBridge.spectral_resolvents [Classical.choice, Quot.sound, propext]
+AXIOMS TraceBridge.cutoff_order [Classical.choice, Quot.sound, propext]
+AXIOMS TraceBridge.reciprocal_means [Classical.choice, Quot.sound, propext]
+AXIOMS TraceBridge.trace_kernel [Classical.choice, Quot.sound, propext]
+AXIOMS TraceBridge.logarithmic_step [Classical.choice, Quot.sound, propext]
+AXIOMS TraceBridge.strict_remainder [Classical.choice, Quot.sound, propext]
+AXIOMS TraceBridge.resolvent_derivative [Classical.choice, Quot.sound, propext]
+AXIOMS TraceBridge.cutoff_derivative [Classical.choice, Quot.sound, propext]
+AXIOMS TraceBridge.cutoff_sign [Classical.choice, Quot.sound, propext]
+AXIOMS TraceBridge.cutoff_row [Classical.choice, Quot.sound, propext]
+AXIOMS TraceBridge.mixture_bounds [Classical.choice, Quot.sound, propext]
+AXIOMS TraceBridge.diagonal_trace [Classical.choice, Quot.sound, propext]
+AXIOMS TraceBridge.spectral_commutator [Classical.choice, Quot.sound, propext]
+AXIOMS TraceBridge.exchange_identity [Classical.choice, Quot.sound, propext]
+AXIOMS TraceBridge.rational_resolvent [Classical.choice, Quot.sound, propext]
 EXPORT Challenge with dependencies
 EXPORT Solution with dependencies
-Lake.Check matched 12 statements and checked 45 theorem dependencies.
+Lake.Check matched 28 statements and checked 106 theorem dependencies.
 REPLAY exported solution in an empty kernel environment
 Lean default kernel accepts the solution
-PASS 17 fresh builds, 45 axiom reports, 12 statement comparisons and kernel replay.
+PASS 25 fresh builds, 106 axiom reports, 28 statement comparisons and kernel replay.

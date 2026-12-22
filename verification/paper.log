@@ -1,19 +1,17 @@
-PASS tectonic TraceTilting.pdf (108536 bytes)
-No missing characters, overfull boxes or unresolved references in final log.
-PASS tectonic TraceTilting.pdf (108536 bytes)
+PASS tectonic TraceTilting.pdf (108369 bytes)
 No missing characters, overfull boxes or unresolved references in final log.
 PASS rebuilt the manuscript from a fresh ZIP extraction
-ZIP TraceTilting-arXiv.zip 42 files SHA256 af88a11489d5bc43c49acedec3f2cdc6d7452863f25127e2375584c141e3b78d
+ZIP TraceTilting-arXiv.zip 50 files SHA256 bbb98117928fc29f6f8f3de77b76d848af4ebe9f212f7418c100b8d420992f45
 
 Layout check using Poppler
 US Letter, 9 pages, 144 dpi. Ink margins in mm (left, right, top, bottom).
 01  31.04  30.69  49.57  26.46
-02  31.04  30.69  28.58  35.98
-03  31.22  30.69  28.58  55.21
-04  31.04  30.69  28.58  33.87
-05  31.04  30.69  28.58  49.21
-06  31.04  30.69  28.58  33.51
-07  31.04  30.87  28.58  53.80
-08  31.04  30.69  28.58  38.81
-09  31.04  30.87  28.58  113.77
+02  31.04  30.69  28.58  49.74
+03  31.04  30.69  28.58  37.92
+04  31.04  30.69  28.58  35.63
+05  31.04  30.69  28.58  42.16
+06  31.04  30.69  28.58  46.39
+07  31.04  30.87  28.58  39.33
+08  31.04  30.69  28.58  52.56
+09  31.04  30.69  28.58  55.03
 All page margins passed, including the running heads and page numbers.

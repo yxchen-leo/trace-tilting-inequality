@@ -1,32 +1,33 @@
 # yaml-language-server: $schema=https://citation-file-format.github.io/1.2.0/schema.json
 cff-version: 1.2.0
-message: Cite the manuscript for the mathematical results. Cite this software version for the Lean
-  proofs and computations. See NOTICE for attribution and license scope.
+message: Cite the manuscript for the mathematical results. Cite this software version for the Lean proofs
+  and computations. See NOTICE for attribution and license scope.
 title: A trace inequality for positive matrices and a commutator remainder (Lean sources and replication
   material)
 authors:
-  - family-names: Chen
-    given-names: Yanxi
+- family-names: Chen
+  given-names: Yanxi
 type: software
-version: 1.1.0
-abstract: A trace inequality and its equality criterion for complex positive semidefinite matrices,
-  including singular matrices. A separate matrix estimate quantifies a commutator remainder.
+version: 1.2.0
+abstract: For positive semidefinite matrices A, B and C with A+B=I, put X=CAC and Y=CBC. The sharp trace
+  inequality of Cheng and Liu admits a commutator remainder. We characterize equality for all ranks and
+  prove the coefficient-one inequality by a direct resolvent argument.
 keywords:
-  - trace inequality
-  - fractional power
-  - resolvent
-  - positive semidefinite matrix
-  - Lean
-  - Lean 4
+- trace inequality
+- fractional power
+- resolvent
+- positive semidefinite matrix
+- Lean
+- Lean 4
 preferred-citation:
   type: unpublished
   title: A trace inequality for positive matrices and a commutator remainder
   authors:
-    - family-names: Chen
-      given-names: Yanxi
+  - family-names: Chen
+    given-names: Yanxi
   year: 2026
-  notes: Manuscript, 16 December 2026, revised 20 December 2026, version 1.1.0. All rights reserved.
-  url: https://github.com/yxchen-leo/trace-tilting-inequality/blob/v1.1.0/output/pdf/TraceTilting.pdf
+  notes: Manuscript, 16 December 2026, revised 22 December 2026, version 1.2.0. All rights reserved.
+  url: https://github.com/yxchen-leo/trace-tilting-inequality/blob/v1.2.0/output/pdf/TraceTilting.pdf
 license: Apache-2.0
 repository-code: https://github.com/yxchen-leo/trace-tilting-inequality
-date-released: '2026-12-20'
+date-released: '2026-12-22'

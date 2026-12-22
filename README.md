@@ -1,6 +1,6 @@
 # A trace inequality for positive matrices and a commutator remainder
 
-**Chen Yanxi** · Manuscript dated 16 December 2026 · Revised 20 December 2026 · 9 pages
+**Chen Yanxi** · Manuscript dated 16 December 2026 · Revised 22 December 2026 · 9 pages
 
 [Read the paper](output/pdf/TraceTilting.pdf) · [TeX](paper/main.tex) · [Theorem map](docs/theorem-map.md) · [Lean proofs](lean/Solution.lean) · [Verification record](verification/README.md) · [Releases](https://github.com/yxchen-leo/trace-tilting-inequality/releases)
 
@@ -25,11 +25,11 @@ Here $M\gt0$ bounds the operator norm of $X+Y$, the brackets denote a commutator
 
 Theorem 1.1 answers [MathOverflow 431996](https://mathoverflow.net/questions/431996/a-matrix-inequality) for arbitrary finite complex positive semidefinite matrices. Its direct proof uses a resolvent comparison. The [Left to Solve statement](https://lefttosolve.com/p/mo-431996) sums scalar inequalities over a common diagonal basis. The [maintainer's reply](https://github.com/lefttosolve2/open-math-agents/issues/292241#issuecomment-7865665737) explains the difference. Both formulations have separate Lean proofs here.
 
-[Cheng and Liu, Proposition 5](https://arxiv.org/pdf/2610.39598#page=4) established the sharp coefficient and the inequality without the remainder. This manuscript quantifies the gap by a commutator and gives the equality criterion for all ranks. The optimality assertion concerns the leading coefficient. The constant $1/24$ in the remainder is a proved bound.
+[Cheng and Liu, Proposition 5](https://arxiv.org/pdf/2610.39598#page=4) established the sharp coefficient and the inequality without the remainder. This manuscript quantifies the gap by a commutator and gives the equality criterion for all ranks. The optimality assertion concerns the leading coefficient. The proof leaves open whether the remainder constant $1/24$ can be increased.
 
-The [theorem map](docs/theorem-map.md) covers both main theorems, Proposition 2.1, Lemmas 3.1 and 4.1, and the rank-one calculation. It also identifies a stronger [estimate with iterated commutators](docs/stability.md) beyond the paper. The [independent statements](lean/Challenge.lean) contain 12 proof obligations. Their [solutions](lean/Solution.lean) use no placeholders. The [audit](lean/audit.json) lists 33 further declarations.
+The [theorem map](docs/theorem-map.md) links every numbered result and equation to the independent statement and its proof. It covers the cutoff derivative, the two matrix integrals, the spectral sum for the commutator and the mixture bounds in the original variable. It also identifies a stronger [estimate with iterated commutators](docs/stability.md) beyond the paper. The [independent statements](lean/Challenge.lean) contain 28 proof obligations. Their [solutions](lean/Solution.lean) use no placeholders. The [audit](lean/audit.json) lists 78 further declarations.
 
-The [exact computations](computations/README.md) check 5,940 resolvent comparisons and 3,320 instances of the rank-one formula. The universal rank-one statements have separate Lean proofs.
+The [exact computations](computations/README.md) check 5,940 resolvent comparisons and 3,320 instances of the rank-one formula. Lean independently verifies the grids, the rational comparisons and their equality cases. The rank-one calculation also holds for continuous real parameters in the stated ranges.
 
 ## Reproduce the results
 

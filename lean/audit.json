@@ -104,6 +104,61 @@
       ]
     },
     {
+      "module": "TraceTilting.FiniteTables",
+      "imports": []
+    },
+    {
+      "module": "TraceTilting.FiniteChecks",
+      "imports": [
+        "TraceTilting.FiniteTables",
+        "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+        "Mathlib.LinearAlgebra.Matrix.Trace",
+        "Mathlib.LinearAlgebra.Matrix.Notation",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Linarith"
+      ]
+    },
+    {
+      "module": "TraceTilting.Spectral",
+      "imports": [
+        "TraceTilting.Weighted",
+        "TraceTilting.LogGap"
+      ]
+    },
+    {
+      "module": "TraceTilting.Differentiation",
+      "imports": [
+        "TraceTilting.Weighted"
+      ]
+    },
+    {
+      "module": "TraceTilting.IntegratedRow",
+      "imports": [
+        "TraceTilting.Weighted"
+      ]
+    },
+    {
+      "module": "TraceTilting.Mixture",
+      "imports": [
+        "TraceTilting.Weighted"
+      ]
+    },
+    {
+      "module": "TraceTilting.Diagonal",
+      "imports": [
+        "TraceTilting.Bridge"
+      ]
+    },
+    {
+      "module": "TraceTilting.Rational",
+      "imports": [
+        "TraceTilting.FiniteChecks"
+      ]
+    },
+    {
       "module": "TraceTilting",
       "imports": [
         "TraceTilting.Equality",
@@ -111,7 +166,13 @@
         "TraceTilting.Bridge",
         "TraceTilting.Examples",
         "TraceTilting.Weighted",
-        "TraceTilting.Rank"
+        "TraceTilting.Rank",
+        "TraceTilting.Spectral",
+        "TraceTilting.Differentiation",
+        "TraceTilting.IntegratedRow",
+        "TraceTilting.Mixture",
+        "TraceTilting.Diagonal",
+        "TraceTilting.Rational"
       ]
     },
     {
@@ -160,6 +221,51 @@
     "TraceExamples.matrix_reduction",
     "TraceExamples.rank_one",
     "TraceExamples.diagonal",
-    "TraceBridge.from_sharp"
+    "TraceBridge.from_sharp",
+    "TraceTable.M.mul_mat",
+    "TraceTable.M.det_mat",
+    "TraceTable.M.adj_mat",
+    "TraceTable.M.tr_mat",
+    "TraceTable.M.mat_zero",
+    "TraceTable.M.den_mat",
+    "TraceTable.M.inv_formula",
+    "TraceTable.M.congr",
+    "TraceTable.M.comp",
+    "TraceTable.M.prod_zero",
+    "TraceTable.left_trace",
+    "TraceTable.right_trace",
+    "TraceTable.M.eqb",
+    "TraceTable.sum_ok",
+    "TraceTable.every_check",
+    "TraceTable.valid",
+    "TraceTable.fraction_test",
+    "TraceTable.checked_traces",
+    "TraceTable.finite_resolvent",
+    "TraceTable.symmetric_mem",
+    "TraceTable.admissible_a",
+    "TraceTable.admissible_c",
+    "TraceTable.form_iff",
+    "TraceTable.rank_each",
+    "TraceTable.rank_scalar",
+    "TraceTable.distinct_inputs",
+    "TraceTable.rank_rational",
+    "TraceTable.populations",
+    "TraceTable.resolvent_count",
+    "TraceTable.rank_count",
+    "TraceBridge.spectral_resolvents",
+    "TraceBridge.cutoff_order",
+    "TraceBridge.reciprocal_means",
+    "TraceBridge.trace_kernel",
+    "TraceBridge.logarithmic_step",
+    "TraceBridge.strict_remainder",
+    "TraceBridge.resolvent_derivative",
+    "TraceBridge.cutoff_derivative",
+    "TraceBridge.cutoff_sign",
+    "TraceBridge.cutoff_row",
+    "TraceBridge.mixture_bounds",
+    "TraceBridge.diagonal_trace",
+    "TraceBridge.spectral_commutator",
+    "TraceBridge.exchange_identity",
+    "TraceBridge.rational_resolvent"
   ]
 }

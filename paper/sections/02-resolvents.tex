@@ -1,6 +1,6 @@
 \section{The coefficient-one inequality}\label{s:direct}
 
-For a scalar $x\ge0$ the power $x^s$ is a positive weighted integral of $x/(t+x)$. We first compare the traces that occur under this integral for $X$ and $Y$.
+For a scalar $x\ge0$ the power $x^s$ is a positive weighted integral of $x/(t+x)$. We compare the two traces at each value of the integration variable. This also identifies the equality case before integration.
 
 \begin{proposition}\label{p:res}
 For $t>0$,
@@ -39,7 +39,7 @@ Taking $u=e$ and $u=D_0e$ yields
 \[
  (1+a)e^*(tG+D_0GD_0)e\ge t+z^2 .
 \]
-Applying Cauchy--Schwarz first in the semidefinite form given by $C$ and then in the ordinary inner product, we obtain
+We still need a lower bound on $z$. Cauchy--Schwarz for the form given by $C$, followed by ordinary Cauchy--Schwarz, gives
 \[
  1=|e^*A^{1/2}Cv|^2\le z(v^*Cv),\qquad
  (v^*Cv)^2\le (v^*v)(v^*C^2v)=\tfrac at(1+b).
@@ -74,5 +74,5 @@ If equality holds, every positive-eigenvalue vector in the basis has $b=0$, henc
 \begin{proof}[Proof of Theorem~\ref{t:unit}]
 Since $0<s<1$, the integral defining $c_s^{-1}$ is positive and finite.
 The substitution $t=xu$ gives
-$x^s=c_s\int_0^\infty t^{s-1}x/(t+x)\dd t$ for $x>0$, and both sides vanish at zero. Applying the identity on each eigenspace, we integrate \eqref{eq:res} against $c_s t^{s-1}\dd t$. The inequality is strict if $XY\ne0$, by Proposition~\ref{p:res} and continuity in $t$. Conversely, if $XY=0$, the right trace vanishes and the left trace is nonnegative.
+$x^s=c_s\int_0^\infty t^{s-1}x/(t+x)\dd t$ for $x>0$, and both sides vanish at zero. Applying this identity on each eigenspace, we integrate \eqref{eq:res} against $c_s t^{s-1}\dd t$. The inequality is strict if $XY\ne0$, by Proposition~\ref{p:res} and continuity in $t$. Conversely, if $XY=0$, the right trace vanishes and the left trace is nonnegative.
 \end{proof}

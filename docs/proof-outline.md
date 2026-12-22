@@ -23,7 +23,7 @@ Here $M\gt0$ bounds the operator norm of $X+Y$, the brackets denote a commutator
 
 2. Integrating the resolvent inequalities gives the spectral power inequality. At equality, the product of the two positive semidefinite matrices vanishes.
 
-3. Sections 3 and 4 use spectral cutoffs and a positive mixture of scalar resolvents. A strict gap for the logarithmic mean measures the off-diagonal contribution. The formal proof uses finite increments for the cutoff and a separate limit argument for singular matrices.
+3. Sections 3 and 4 use spectral cutoffs and a positive mixture of scalar resolvents. A strict gap for the logarithmic mean measures the off-diagonal contribution. Lean proves the cutoff derivative from two resolvent bounds, then verifies the integrated column inequality. The full proof of the weighted estimate uses finite increments. The singular case has its own limit argument.
 
 ## Source sections
 
@@ -35,7 +35,7 @@ Here $M\gt0$ bounds the operator norm of $X+Y$, the brackets denote a commutator
 
 ## Checking the result
 
-Exact arithmetic verifies 5,940 resolvent comparisons and 3,320 tests of the half-power rank-one formula. The scalar gap is proved independently in Lean.
+Exact arithmetic verifies 5,940 resolvent comparisons and 3,320 tests of the half-power rank-one formula. Lean recovers the exact counts and proves the scalar gap independently.
 
 The comparison of the uncorrected traces in Theorem 1.1 is proved twice. The direct proof integrates the pointwise comparison in Proposition 2.1. The second proof, `TraceBridge.from_sharp`, discards a nonnegative remainder in Theorem 1.2 and uses the bound on the leading coefficient. Both work for singular inputs.
 

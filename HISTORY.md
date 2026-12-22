@@ -1,5 +1,12 @@
 # Version history
 
+## Repository and manuscript v1.2.0 · 22 December 2026
+
+- Give a two-sided resolvent bound in the proof of the cutoff derivative. Explain how to integrate the bounds before differentiating.
+- Link each numbered result and formula to its independent statement and its proof. Increase the comparison from 12 to 28 targets, with another 78 supporting declarations.
+- Prove both matrix integrals, the derivative and the integrated column bound. Recover the mixture estimates in the original variable. Verify the sum-of-squares identity and the strict commutator bound.
+- Verify the two finite grids with Lean. Keep the independent Python checks, including the commutator norm calculation.
+
 ## Repository and manuscript v1.1.0 · 20 December 2026
 
 - Give the antecedent of (4.5), spell out the cutoff derivative and cancellation, and justify strictness on the support of the congruence matrix.
