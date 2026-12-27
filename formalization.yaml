@@ -2,9 +2,18 @@
 version: v0.4
 project:
   name: A trace inequality for positive matrices and a commutator remainder
-  description: For positive semidefinite matrices A, B and C with A+B=I, put X=CAC and Y=CBC. The sharp
-    trace inequality of Cheng and Liu admits a commutator remainder. We characterize equality for all
-    ranks and prove the coefficient-one inequality by a direct resolvent argument.
+  description: >-
+    Let A, B and C be finite complex positive semidefinite matrices with A+B=I. Write X=CAC and Y=CBC.
+    For 0<s<1, we prove the coefficient-one bound tr(X^(1+s) B) ≤ tr(X Y^s) by a resolvent argument,
+    with equality exactly when XY=0. We strengthen the sharp inequality of Cheng and Liu by adding the
+    squared Hilbert–Schmidt norm of the commutator of X^(1+s/2) and Y, divided by 24 M³, to the left
+    side. Here M is any positive upper bound on the operator norm of X+Y. The right side is s^s
+    (1−s)^(1−s) tr(X Y^s). Its coefficient is optimal in every positive dimension. With or without the
+    correction, equality in the sharp inequality holds exactly when X and Y commute and each joint
+    eigenvalue pair (x,y) satisfies xy=0 or sy=(1−s)x. This includes singular inputs. A stability
+    estimate retains any finite number of iterated commutators and a nonnegative integral. The
+    formalization also gives the spectral and integral estimates, a rank-one example, the
+    common-diagonal case and two finite rational comparisons.
   authors:
   - Chen Yanxi
   license: Apache-2.0
@@ -89,7 +98,8 @@ automation:
   notes: OpenAI Codex (GPT-6) was used extensively in the research, proof development, formalization,
     computation, verification and writing. See https://github.com/yxchen-leo/trace-tilting-inequality/blob/5c1f2587146a71fe2c2ab74c0e80ff73b3a7a603/docs/contributions.md
     for attribution. OpenAI Codex (gpt-6.3-astra) assisted with the additional proofs, comparison of formulations,
-    revision and tests.
+    revision and tests. OpenAI Codex also prepared the 28-target submission, checked the prior
+    result and reran verification. The proof files match v1.2.0.
 status:
   scope: The proof treats finite complex matrices, including singular inputs. The 28 selected declarations
     cover both trace inequalities, the equality conditions, optimality of the leading coefficient, every
@@ -308,8 +318,9 @@ fidelity:
     Expository transitions and historical attributions are outside the comparison.
 review:
   status: agent-reviewed
-  notes: Agent review of sources and local verification. Human peer review and originality have not been
-    established.
+  notes: OpenAI Codex checked the hypotheses of the 28 comparisons, their correspondence to the paper
+    and the separate stability result, the attribution of the sharp factor, and local verification.
+    Independent human peer review and priority for the refinements remain unconfirmed.
 alignment:
   challenge: lean/Challenge.lean
   solution: lean/Solution.lean
